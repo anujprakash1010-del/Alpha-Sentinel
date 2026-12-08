@@ -1,0 +1,55 @@
+{
+  "symbol": "ITC",
+  "ticker": "ITC.NS",
+  "name": "ITC Ltd",
+  "cap_segment": "large",
+  "sector": "FMCG",
+  "price": {
+    "live": 465.00,
+    "day_open": 467.00,
+    "day_high": 469.50,
+    "day_low": 462.00,
+    "prev_close": 467.50,
+    "day_change_pct": -0.53,
+    "volume": 9200000
+  },
+  "range_52w": {
+    "high": 528.00,
+    "low": 405.00,
+    "pct_from_high": -11.93,
+    "position_pct": 48.8
+  },
+  "technicals": {
+    "rvol": 0.6,
+    "price_vs_sma_pct": -1.2,
+    "window_return_pct": -2.1,
+    "swing_high": 475.00,
+    "swing_low": 458.00,
+    "day_range_position_pct": 40.0,
+    "trend": "down"
+  },
+  "analyst": {
+    "consensus": "hold",
+    "num_analysts": 40,
+    "buy_pct": 50,
+    "hold_pct": 38,
+    "sell_pct": 12,
+    "target_mean": 495.00,
+    "target_low": 420.00,
+    "target_high": 560.00,
+    "upside_pct": 6.5
+  },
+  "news": {
+    "total": 5,
+    "positive": 1,
+    "negative": 2,
+    "neutral": 2,
+    "recent": [
+      {"title": "ITC hotel demerger on track, unlocking value narrative intact", "sentiment": "positive"},
+      {"title": "ITC cigarette volume growth stalls amid regulatory concerns", "sentiment": "negative"},
+      {"title": "FMCG sector faces rural demand softness in Q1", "sentiment": "negative"},
+      {"title": "ITC reports stable EBITDA margins in Q1", "sentiment": "neutral"}
+    ]
+  },
+  "data_gaps": []
+}

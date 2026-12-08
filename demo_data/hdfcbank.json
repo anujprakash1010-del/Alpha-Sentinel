@@ -1,0 +1,55 @@
+{
+  "symbol": "HDFCBANK",
+  "ticker": "HDFCBANK.NS",
+  "name": "HDFC Bank Ltd",
+  "cap_segment": "large",
+  "sector": "Financial Services",
+  "price": {
+    "live": 1685.00,
+    "day_open": 1675.00,
+    "day_high": 1692.00,
+    "day_low": 1670.00,
+    "prev_close": 1678.00,
+    "day_change_pct": 0.42,
+    "volume": 8900000
+  },
+  "range_52w": {
+    "high": 1880.00,
+    "low": 1430.00,
+    "pct_from_high": -10.37,
+    "position_pct": 56.7
+  },
+  "technicals": {
+    "rvol": 1.1,
+    "price_vs_sma_pct": 1.8,
+    "window_return_pct": 2.5,
+    "swing_high": 1700.00,
+    "swing_low": 1640.00,
+    "day_range_position_pct": 68.2,
+    "trend": "sideways"
+  },
+  "analyst": {
+    "consensus": "buy",
+    "num_analysts": 48,
+    "buy_pct": 72,
+    "hold_pct": 22,
+    "sell_pct": 6,
+    "target_mean": 1900.00,
+    "target_low": 1600.00,
+    "target_high": 2200.00,
+    "upside_pct": 12.8
+  },
+  "news": {
+    "total": 5,
+    "positive": 2,
+    "negative": 1,
+    "neutral": 2,
+    "recent": [
+      {"title": "HDFC Bank deposit growth picks up post-merger stabilization", "sentiment": "positive"},
+      {"title": "HDFC Bank margin recovery slower than expected", "sentiment": "negative"},
+      {"title": "Banking sector stable, rate cut expectations build", "sentiment": "positive"},
+      {"title": "HDFC Bank branch expansion reaches 9,000 milestone", "sentiment": "neutral"}
+    ]
+  },
+  "data_gaps": []
+}

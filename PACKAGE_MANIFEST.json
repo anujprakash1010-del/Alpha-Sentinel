@@ -1,0 +1,25 @@
+{
+  "project": "Stock Intelligence Platform",
+  "workstations": [
+    "WS01_Foundation",
+    "WS02_Market_Data",
+    "WS03_Technical_Quant",
+    "WS04_Fundamental",
+    "WS05_Evidence_Engines",
+    "WS06_Final_Decision",
+    "WS07_Gemini_Intelligence",
+    "WS08_Research_Orchestrator",
+    "WS09_Document_Intelligence",
+    "WS10_Peer_Industry",
+    "WS11_Evidence_Store",
+    "WS12_Backtesting_Calibration",
+    "WS13_Dashboard_UIUX",
+    "WS14_Deployment_Monitoring"
+  ],
+  "active_python_files": 52,
+  "syntax_errors": [],
+  "workstation_count": 14,
+  "portfolio_features_active": false,
+  "env_included": false,
+  "venv_included": false
+}

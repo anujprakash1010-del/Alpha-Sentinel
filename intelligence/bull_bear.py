@@ -1,0 +1,1 @@
+class BullBearAgents: pass

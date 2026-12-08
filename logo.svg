@@ -1,0 +1,87 @@
+<svg viewBox="0 0 350 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Matte Antique Gold Palette (Reduced Glare) -->
+    <linearGradient id="matteGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5A00D"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Matte Warm Outline -->
+    <linearGradient id="matteFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT: Terminal Candlestick Icon (Matte Gold) -->
+  <g transform="translate(2, 3)">
+    <!-- Terminal Outer Frame -->
+    <rect x="2" y="2" width="66" height="54" rx="8" stroke="url(#matteFrame)" stroke-width="2.2" fill="#0A0D12"/>
+    <!-- Top Header Line -->
+    <line x1="2" y1="16" x2="68" y2="16" stroke="url(#matteFrame)" stroke-width="1.5"/>
+    <!-- 3 Window Control Dots -->
+    <circle cx="11" cy="9" r="1.8" fill="#D97706"/>
+    <circle cx="17.5" cy="9" r="1.8" fill="#D97706"/>
+    <circle cx="24" cy="9" r="1.8" fill="#D97706"/>
+
+    <!-- Command Prompt >_ -->
+    <path d="M10 25 L17 30 L10 35" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <line x1="20" y1="35" x2="27" y2="35" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 6 Ascending Candlesticks -->
+    <!-- Candle 1 -->
+    <line x1="33" y1="39" x2="33" y2="49" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="31" y="41.5" width="4" height="5" fill="#D97706"/>
+    <!-- Candle 2 -->
+    <line x1="39" y1="34" x2="39" y2="45" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="37" y="37" width="4" height="5.5" fill="#D97706"/>
+    <!-- Candle 3 -->
+    <line x1="45" y1="29" x2="45" y2="41" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="43" y="32" width="4" height="6" fill="#D97706"/>
+    <!-- Candle 4 -->
+    <line x1="51" y1="24" x2="51" y2="37" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="49" y="27" width="4" height="6.5" fill="#D97706"/>
+    <!-- Candle 5 -->
+    <line x1="57" y1="20" x2="57" y2="33" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="55" y="22" width="4" height="7" fill="#D97706"/>
+    <!-- Candle 6 -->
+    <line x1="63" y1="18" x2="63" y2="29" stroke="#D97706" stroke-width="1.1"/>
+    <rect x="61" y="19.5" width="4" height="6" fill="#D97706"/>
+  </g>
+
+  <!-- RIGHT: Typography -->
+  <!-- 1. ALPHA (Classical Serif Roman in Matte Warm Gold) -->
+  <text x="82" y="26" font-family="'Cinzel', 'Trajan Pro', 'Playfair Display', 'Times New Roman', serif" font-size="26" font-weight="800" fill="url(#matteGold)" letter-spacing="7">ALPHA</text>
+
+  <!-- 2. SENTINEL (Matte Chalk White with Stylized 3-Bar E) -->
+  <g fill="#E2E8F0" stroke="none">
+    <!-- S -->
+    <text x="83" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">S</text>
+    
+    <!-- Stylized E (3 horizontal bars) -->
+    <rect x="104" y="36" width="13" height="2.6" rx="0.6" fill="#E2E8F0"/>
+    <rect x="104" y="41.7" width="10.5" height="2.6" rx="0.6" fill="#E2E8F0"/>
+    <rect x="104" y="47.4" width="13" height="2.6" rx="0.6" fill="#E2E8F0"/>
+
+    <!-- N -->
+    <text x="126" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">N</text>
+
+    <!-- T -->
+    <text x="152" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">T</text>
+
+    <!-- I -->
+    <text x="175" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">I</text>
+
+    <!-- N -->
+    <text x="190" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">N</text>
+
+    <!-- Stylized E (3 horizontal bars) -->
+    <rect x="216" y="36" width="13" height="2.6" rx="0.6" fill="#E2E8F0"/>
+    <rect x="216" y="41.7" width="10.5" height="2.6" rx="0.6" fill="#E2E8F0"/>
+    <rect x="216" y="47.4" width="13" height="2.6" rx="0.6" fill="#E2E8F0"/>
+
+    <!-- L -->
+    <text x="238" y="49" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#E2E8F0">L</text>
+  </g>
+</svg>

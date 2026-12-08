@@ -1,0 +1,1 @@
+class DocumentExtractor: pass

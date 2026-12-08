@@ -1,0 +1,1 @@
+class SpecialistAgents: pass

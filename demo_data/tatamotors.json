@@ -1,0 +1,57 @@
+{
+  "symbol": "TATAMOTORS",
+  "ticker": "TATAMOTORS.NS",
+  "name": "Tata Motors Ltd",
+  "cap_segment": "large",
+  "sector": "Automobile",
+  "price": {
+    "live": 985.40,
+    "day_open": 958.00,
+    "day_high": 991.50,
+    "day_low": 955.20,
+    "prev_close": 954.80,
+    "day_change_pct": 3.21,
+    "volume": 38500000
+  },
+  "range_52w": {
+    "high": 1005.00,
+    "low": 620.00,
+    "pct_from_high": -1.95,
+    "position_pct": 94.9
+  },
+  "technicals": {
+    "rvol": 3.5,
+    "price_vs_sma_pct": 8.2,
+    "window_return_pct": 14.6,
+    "swing_high": 991.50,
+    "swing_low": 912.00,
+    "day_range_position_pct": 83.2,
+    "trend": "up"
+  },
+  "analyst": {
+    "consensus": "buy",
+    "num_analysts": 38,
+    "buy_pct": 84,
+    "hold_pct": 11,
+    "sell_pct": 5,
+    "target_mean": 1120.00,
+    "target_low": 850.00,
+    "target_high": 1350.00,
+    "upside_pct": 13.7
+  },
+  "news": {
+    "total": 8,
+    "positive": 6,
+    "negative": 1,
+    "neutral": 1,
+    "recent": [
+      {"title": "Tata Motors EV sales surge 45% in July, JLR margins expand", "sentiment": "positive"},
+      {"title": "Tata Motors breaks out above key resistance with heavy volume", "sentiment": "positive"},
+      {"title": "Brokerages raise Tata Motors target after strong Q1 results", "sentiment": "positive"},
+      {"title": "Tata Motors domestic PV market share hits record 15.2%", "sentiment": "positive"},
+      {"title": "Auto sector rally lifts Tata Motors to 52-week high zone", "sentiment": "positive"},
+      {"title": "Supply chain concerns linger for auto OEMs in H2", "sentiment": "negative"}
+    ]
+  },
+  "data_gaps": []
+}

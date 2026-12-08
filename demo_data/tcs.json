@@ -1,0 +1,55 @@
+{
+  "symbol": "TCS",
+  "ticker": "TCS.NS",
+  "name": "Tata Consultancy Services Ltd",
+  "cap_segment": "large",
+  "sector": "Information Technology",
+  "price": {
+    "live": 4280.00,
+    "day_open": 4270.00,
+    "day_high": 4298.00,
+    "day_low": 4255.00,
+    "prev_close": 4272.00,
+    "day_change_pct": 0.19,
+    "volume": 2100000
+  },
+  "range_52w": {
+    "high": 4590.00,
+    "low": 3580.00,
+    "pct_from_high": -6.75,
+    "position_pct": 69.3
+  },
+  "technicals": {
+    "rvol": 0.9,
+    "price_vs_sma_pct": 0.5,
+    "window_return_pct": 1.2,
+    "swing_high": 4310.00,
+    "swing_low": 4180.00,
+    "day_range_position_pct": 58.1,
+    "trend": "sideways"
+  },
+  "analyst": {
+    "consensus": "hold",
+    "num_analysts": 44,
+    "buy_pct": 55,
+    "hold_pct": 35,
+    "sell_pct": 10,
+    "target_mean": 4550.00,
+    "target_low": 3900.00,
+    "target_high": 5100.00,
+    "upside_pct": 6.3
+  },
+  "news": {
+    "total": 6,
+    "positive": 2,
+    "negative": 2,
+    "neutral": 2,
+    "recent": [
+      {"title": "TCS wins $500M deal with European financial services firm", "sentiment": "positive"},
+      {"title": "IT sector hiring freeze continues, TCS bench at multi-year high", "sentiment": "negative"},
+      {"title": "TCS Q1 revenue growth in line, margins improve slightly", "sentiment": "neutral"},
+      {"title": "US recession fears weigh on IT outsourcing demand outlook", "sentiment": "negative"}
+    ]
+  },
+  "data_gaps": []
+}

@@ -1,0 +1,56 @@
+{
+  "symbol": "RELIANCE",
+  "ticker": "RELIANCE.NS",
+  "name": "Reliance Industries Ltd",
+  "cap_segment": "large",
+  "sector": "Energy",
+  "price": {
+    "live": 1313.40,
+    "day_open": 1308.00,
+    "day_high": 1320.50,
+    "day_low": 1302.00,
+    "prev_close": 1305.00,
+    "day_change_pct": 0.64,
+    "volume": 12500000
+  },
+  "range_52w": {
+    "high": 1608.80,
+    "low": 1115.00,
+    "pct_from_high": -18.35,
+    "position_pct": 40.2
+  },
+  "technicals": {
+    "rvol": 1.3,
+    "price_vs_sma_pct": 2.1,
+    "window_return_pct": 3.8,
+    "swing_high": 1325.00,
+    "swing_low": 1280.00,
+    "day_range_position_pct": 61.6,
+    "trend": "sideways"
+  },
+  "analyst": {
+    "consensus": "buy",
+    "num_analysts": 45,
+    "buy_pct": 65,
+    "hold_pct": 25,
+    "sell_pct": 10,
+    "target_mean": 1480.00,
+    "target_low": 1200.00,
+    "target_high": 1750.00,
+    "upside_pct": 12.7
+  },
+  "news": {
+    "total": 10,
+    "positive": 4,
+    "negative": 3,
+    "neutral": 3,
+    "recent": [
+      {"title": "Reliance Jio adds 8M subscribers in July, ARPU rises", "sentiment": "positive"},
+      {"title": "Reliance Retail expansion slows amid consumer caution", "sentiment": "negative"},
+      {"title": "Oil-to-chemicals margin pressure expected in Q2", "sentiment": "negative"},
+      {"title": "Reliance new energy giga-factory on track for 2027", "sentiment": "positive"},
+      {"title": "FII selling continues in Reliance for third straight week", "sentiment": "negative"}
+    ]
+  },
+  "data_gaps": []
+}

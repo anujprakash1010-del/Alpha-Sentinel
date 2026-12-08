@@ -1,0 +1,56 @@
+{
+  "symbol": "BAJFINANCE",
+  "ticker": "BAJFINANCE.NS",
+  "name": "Bajaj Finance Ltd",
+  "cap_segment": "large",
+  "sector": "Financial Services",
+  "price": {
+    "live": 8450.00,
+    "day_open": 8280.00,
+    "day_high": 8495.00,
+    "day_low": 8260.00,
+    "prev_close": 8275.00,
+    "day_change_pct": 2.11,
+    "volume": 5200000
+  },
+  "range_52w": {
+    "high": 8900.00,
+    "low": 6200.00,
+    "pct_from_high": -5.06,
+    "position_pct": 83.3
+  },
+  "technicals": {
+    "rvol": 2.8,
+    "price_vs_sma_pct": 6.4,
+    "window_return_pct": 11.3,
+    "swing_high": 8495.00,
+    "swing_low": 7850.00,
+    "day_range_position_pct": 80.9,
+    "trend": "up"
+  },
+  "analyst": {
+    "consensus": "buy",
+    "num_analysts": 42,
+    "buy_pct": 78,
+    "hold_pct": 17,
+    "sell_pct": 5,
+    "target_mean": 9500.00,
+    "target_low": 7800.00,
+    "target_high": 11000.00,
+    "upside_pct": 12.4
+  },
+  "news": {
+    "total": 6,
+    "positive": 4,
+    "negative": 1,
+    "neutral": 1,
+    "recent": [
+      {"title": "Bajaj Finance AUM crosses ₹3.5 lakh crore, NPA stable", "sentiment": "positive"},
+      {"title": "Strong credit growth drives Bajaj Finance Q1 beat", "sentiment": "positive"},
+      {"title": "Bajaj Finance expands digital lending platform to rural markets", "sentiment": "positive"},
+      {"title": "RBI flags concerns over unsecured lending growth", "sentiment": "negative"},
+      {"title": "NBFC sector sees renewed institutional interest", "sentiment": "positive"}
+    ]
+  },
+  "data_gaps": []
+}

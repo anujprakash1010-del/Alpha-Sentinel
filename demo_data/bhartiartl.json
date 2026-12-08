@@ -1,0 +1,55 @@
+{
+  "symbol": "BHARTIARTL",
+  "ticker": "BHARTIARTL.NS",
+  "name": "Bharti Airtel Ltd",
+  "cap_segment": "large",
+  "sector": "Telecom",
+  "price": {
+    "live": 1720.00,
+    "day_open": 1705.00,
+    "day_high": 1735.00,
+    "day_low": 1698.00,
+    "prev_close": 1701.00,
+    "day_change_pct": 1.12,
+    "volume": 6800000
+  },
+  "range_52w": {
+    "high": 1780.00,
+    "low": 1230.00,
+    "pct_from_high": -3.37,
+    "position_pct": 89.1
+  },
+  "technicals": {
+    "rvol": 1.6,
+    "price_vs_sma_pct": 5.1,
+    "window_return_pct": 7.8,
+    "swing_high": 1735.00,
+    "swing_low": 1660.00,
+    "day_range_position_pct": 59.5,
+    "trend": "up"
+  },
+  "analyst": {
+    "consensus": "buy",
+    "num_analysts": 40,
+    "buy_pct": 70,
+    "hold_pct": 22,
+    "sell_pct": 8,
+    "target_mean": 1810.00,
+    "target_low": 1500.00,
+    "target_high": 2100.00,
+    "upside_pct": 5.2
+  },
+  "news": {
+    "total": 5,
+    "positive": 3,
+    "negative": 1,
+    "neutral": 1,
+    "recent": [
+      {"title": "Airtel 5G user base crosses 100 million milestone", "sentiment": "positive"},
+      {"title": "Airtel ARPU rises to ₹233 on tariff hike tailwind", "sentiment": "positive"},
+      {"title": "Telecom capex cycle may weigh on near-term FCF", "sentiment": "negative"},
+      {"title": "Airtel Africa listing plans progress, valuation uplift expected", "sentiment": "positive"}
+    ]
+  },
+  "data_gaps": []
+}
