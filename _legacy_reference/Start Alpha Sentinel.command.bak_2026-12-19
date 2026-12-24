@@ -1,0 +1,52 @@
+#!/bin/bash
+# Double-click to start Alpha Sentinel on http://127.0.0.1:5051
+#  - if it is already running, just opens it
+#  - keeps the Mac awake while the server runs (caffeinate), so it does not stop overnight
+#  - restarts the server automatically if it ever crashes
+#  - close this Terminal window (or press Ctrl+C) to stop it
+cd "$(dirname "$0")"
+PY=python3
+PREFERRED=5051
+mkdir -p logs
+
+is_ours() {  # an Alpha Sentinel v5+ server answers /api/config with JSON
+  curl -s -m 2 "http://127.0.0.1:$1/api/config" 2>/dev/null | grep -q "google_client_id"
+}
+
+# 1. Already running? Just open it.
+for P in $PREFERRED 5052 5053 5050; do
+  if is_ours $P; then
+    echo "Alpha Sentinel is already running: http://127.0.0.1:$P"
+    open "http://127.0.0.1:$P"
+    exit 0
+  fi
+done
+
+echo "Checking dependencies..."
+$PY -m pip install -q -r requirements.txt 2>&1 | grep -v -i "warning" | tail -3
+$PY -m pip install -q -U yfinance 2>&1 | grep -v -i "warning" | tail -2
+echo "yfinance version: $($PY -c 'import yfinance; print(yfinance.__version__)')"
+
+# 2. Use 5051; if another program holds it, take the next free port.
+PORT=$PREFERRED
+while lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; do
+  echo "Port $PORT is used by another program - trying $((PORT+1))"
+  PORT=$((PORT+1))
+done
+export PORT
+
+echo ""
+echo "  Alpha Sentinel  ->  http://127.0.0.1:$PORT"
+echo "  Keep this window open. Close it or press Ctrl+C to stop."
+echo ""
+
+# 3. Open the browser once the server answers.
+( for i in $(seq 1 40); do sleep 1; if is_ours $PORT; then open "http://127.0.0.1:$PORT"; break; fi; done ) &
+
+# 4. Run, keep the Mac awake while running, restart after a crash.
+trap 'echo; echo "Stopped."; exit 0' INT TERM
+while true; do
+  caffeinate -is $PY app.py 2>&1 | tee -a logs/server.log
+  echo "$(date '+%Y-%m-%d %H:%M:%S') server exited - restarting in 3 s (Ctrl+C to stop)" | tee -a logs/server.log
+  sleep 3
+done

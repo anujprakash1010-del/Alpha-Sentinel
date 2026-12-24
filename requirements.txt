@@ -1,4 +1,6 @@
 flask>=3.0,<4.0
 requests>=2.31,<3.0
-yfinance>=0.2,<1.0
-google-generativeai>=0.8
+pandas>=2.0
+yfinance>=0.2.54   # 1.x recommended: pip install -U yfinance (Yahoo changes often)
+pytest>=8.0
+openpyxl>=3.1

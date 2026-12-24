@@ -1,0 +1,1047 @@
+{
+ "eras": {
+  "full_model": {
+   "rows": 12658,
+   "months": 57,
+   "first": "2022-03-31",
+   "last": "2026-11-30",
+   "by_verdict": {
+    "BUY": {
+     "1m": {
+      "n": 1674,
+      "mean": 1.54,
+      "median": 0.45,
+      "hit": 52.4
+     },
+     "3m": {
+      "n": 1660,
+      "mean": 3.42,
+      "median": 0.31,
+      "hit": 51.4
+     },
+     "6m": {
+      "n": 1598,
+      "mean": 7.25,
+      "median": 1.34,
+      "hit": 52.7
+     },
+     "12m": {
+      "n": 1431,
+      "mean": 10.78,
+      "median": 1.43,
+      "hit": 52.6
+     },
+     "share": 13.4
+    },
+    "WATCH": {
+     "1m": {
+      "n": 8121,
+      "mean": 0.78,
+      "median": 0.07,
+      "hit": 50.4
+     },
+     "3m": {
+      "n": 7803,
+      "mean": 2.2,
+      "median": 0.06,
+      "hit": 50.3
+     },
+     "6m": {
+      "n": 7275,
+      "mean": 5.36,
+      "median": 0.86,
+      "hit": 51.7
+     },
+     "12m": {
+      "n": 6350,
+      "mean": 12.45,
+      "median": 2.21,
+      "hit": 52.8
+     },
+     "share": 65.5
+    },
+    "SELL": {
+     "1m": {
+      "n": 2597,
+      "mean": 0.67,
+      "median": -0.34,
+      "hit": 48.3
+     },
+     "3m": {
+      "n": 2397,
+      "mean": 2.26,
+      "median": -0.19,
+      "hit": 49.4
+     },
+     "6m": {
+      "n": 2189,
+      "mean": 4.28,
+      "median": -0.83,
+      "hit": 48.6
+     },
+     "12m": {
+      "n": 1685,
+      "mean": 8.43,
+      "median": -2.19,
+      "hit": 47.4
+     },
+     "share": 21.1
+    }
+   },
+   "quintiles_3m": [
+    {
+     "quintile": 1,
+     "n": 2393,
+     "mean": 1.7,
+     "median": -1.08,
+     "hit": 46.9
+    },
+    {
+     "quintile": 2,
+     "n": 2358,
+     "mean": 1.55,
+     "median": -0.47,
+     "hit": 48.7
+    },
+    {
+     "quintile": 3,
+     "n": 2360,
+     "mean": 2.35,
+     "median": 0.35,
+     "hit": 50.8
+    },
+    {
+     "quintile": 4,
+     "n": 2358,
+     "mean": 2.52,
+     "median": 0.41,
+     "hit": 51.3
+    },
+    {
+     "quintile": 5,
+     "n": 2373,
+     "mean": 3.69,
+     "median": 0.94,
+     "hit": 53.4
+    }
+   ],
+   "quintiles_6m": [
+    {
+     "quintile": 1,
+     "n": 2231,
+     "mean": 3.99,
+     "median": -1.53,
+     "hit": 47.1
+    },
+    {
+     "quintile": 2,
+     "n": 2199,
+     "mean": 3.4,
+     "median": -0.9,
+     "hit": 48.2
+    },
+    {
+     "quintile": 3,
+     "n": 2201,
+     "mean": 5.54,
+     "median": 0.67,
+     "hit": 51.4
+    },
+    {
+     "quintile": 4,
+     "n": 2199,
+     "mean": 5.88,
+     "median": 2.02,
+     "hit": 54.4
+    },
+    {
+     "quintile": 5,
+     "n": 2214,
+     "mean": 8.15,
+     "median": 2.59,
+     "hit": 55.0
+    }
+   ],
+   "ic": {
+    "1m": {
+     "months": 53,
+     "mean": 0.043,
+     "t": 2.17,
+     "positive": 64.2
+    },
+    "3m": {
+     "months": 51,
+     "mean": 0.057,
+     "t": 2.81,
+     "positive": 64.7
+    },
+    "6m": {
+     "months": 48,
+     "mean": 0.07,
+     "t": 3.67,
+     "positive": 64.6
+    },
+    "12m": {
+     "months": 42,
+     "mean": 0.103,
+     "t": 5.35,
+     "positive": 69.0
+    }
+   },
+   "pillar_ic_3m": {
+    "quality": {
+     "months": 39,
+     "mean": -0.002,
+     "t": -0.13,
+     "positive": 51.3
+    },
+    "growth": {
+     "months": 27,
+     "mean": 0.037,
+     "t": 1.91,
+     "positive": 70.4
+    },
+    "valuation": {
+     "months": 39,
+     "mean": 0.022,
+     "t": 1.12,
+     "positive": 64.1
+    },
+    "health": {
+     "months": 51,
+     "mean": -0.045,
+     "t": -2.46,
+     "positive": 43.1
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 51,
+     "mean": 0.07,
+     "t": 3.37,
+     "positive": 68.6
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 51,
+     "mean": 0.023,
+     "t": 1.27,
+     "positive": 54.9
+    }
+   },
+   "pillar_ic_6m": {
+    "quality": {
+     "months": 36,
+     "mean": -0.006,
+     "t": -0.37,
+     "positive": 55.6
+    },
+    "growth": {
+     "months": 24,
+     "mean": 0.057,
+     "t": 3.01,
+     "positive": 62.5
+    },
+    "valuation": {
+     "months": 36,
+     "mean": 0.021,
+     "t": 1.07,
+     "positive": 55.6
+    },
+    "health": {
+     "months": 48,
+     "mean": -0.074,
+     "t": -4.08,
+     "positive": 33.3
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 48,
+     "mean": 0.101,
+     "t": 5.31,
+     "positive": 79.2
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 48,
+     "mean": 0.019,
+     "t": 0.9,
+     "positive": 54.2
+    }
+   },
+   "lt_ic_6m": {
+    "months": 48,
+    "mean": -0.008,
+    "t": -0.52,
+    "positive": 58.3
+   },
+   "st_ic_3m": {
+    "months": 51,
+    "mean": 0.074,
+    "t": 3.52,
+    "positive": 70.6
+   }
+  },
+  "price_only": {
+   "rows": 12925,
+   "months": 65,
+   "first": "2018-01-31",
+   "last": "2023-05-31",
+   "by_verdict": {
+    "BUY": {
+     "1m": {
+      "n": 0
+     },
+     "3m": {
+      "n": 0
+     },
+     "6m": {
+      "n": 0
+     },
+     "12m": {
+      "n": 0
+     },
+     "share": 0.0
+    },
+    "WATCH": {
+     "1m": {
+      "n": 9448,
+      "mean": 1.03,
+      "median": -0.12,
+      "hit": 49.5
+     },
+     "3m": {
+      "n": 9448,
+      "mean": 3.31,
+      "median": 0.47,
+      "hit": 51.4
+     },
+     "6m": {
+      "n": 9448,
+      "mean": 8.03,
+      "median": 1.5,
+      "hit": 53.1
+     },
+     "12m": {
+      "n": 9448,
+      "mean": 19.77,
+      "median": 2.76,
+      "hit": 53.6
+     },
+     "share": 73.1
+    },
+    "SELL": {
+     "1m": {
+      "n": 3477,
+      "mean": 0.79,
+      "median": -0.33,
+      "hit": 48.4
+     },
+     "3m": {
+      "n": 3477,
+      "mean": 1.32,
+      "median": -1.84,
+      "hit": 45.8
+     },
+     "6m": {
+      "n": 3477,
+      "mean": 4.01,
+      "median": -2.57,
+      "hit": 46.4
+     },
+     "12m": {
+      "n": 3477,
+      "mean": 23.91,
+      "median": 2.44,
+      "hit": 52.2
+     },
+     "share": 26.9
+    }
+   },
+   "quintiles_3m": [
+    {
+     "quintile": 1,
+     "n": 2613,
+     "mean": 2.02,
+     "median": -1.62,
+     "hit": 46.3
+    },
+    {
+     "quintile": 2,
+     "n": 2570,
+     "mean": 3.34,
+     "median": -0.62,
+     "hit": 48.5
+    },
+    {
+     "quintile": 3,
+     "n": 2576,
+     "mean": 3.04,
+     "median": 0.04,
+     "hit": 50.2
+    },
+    {
+     "quintile": 4,
+     "n": 2570,
+     "mean": 3.26,
+     "median": 0.78,
+     "hit": 52.5
+    },
+    {
+     "quintile": 5,
+     "n": 2596,
+     "mean": 2.22,
+     "median": 0.71,
+     "hit": 52.2
+    }
+   ],
+   "quintiles_6m": [
+    {
+     "quintile": 1,
+     "n": 2613,
+     "mean": 5.69,
+     "median": -2.24,
+     "hit": 46.7
+    },
+    {
+     "quintile": 2,
+     "n": 2570,
+     "mean": 8.02,
+     "median": -0.18,
+     "hit": 49.7
+    },
+    {
+     "quintile": 3,
+     "n": 2576,
+     "mean": 7.98,
+     "median": 0.93,
+     "hit": 51.6
+    },
+    {
+     "quintile": 4,
+     "n": 2570,
+     "mean": 7.7,
+     "median": 1.87,
+     "hit": 53.5
+    },
+    {
+     "quintile": 5,
+     "n": 2596,
+     "mean": 5.39,
+     "median": 2.01,
+     "hit": 55.0
+    }
+   ],
+   "ic": {
+    "1m": {
+     "months": 65,
+     "mean": 0.026,
+     "t": 0.94,
+     "positive": 58.5
+    },
+    "3m": {
+     "months": 65,
+     "mean": 0.059,
+     "t": 2.21,
+     "positive": 66.2
+    },
+    "6m": {
+     "months": 65,
+     "mean": 0.067,
+     "t": 2.73,
+     "positive": 63.1
+    },
+    "12m": {
+     "months": 65,
+     "mean": 0.027,
+     "t": 1.21,
+     "positive": 56.9
+    }
+   },
+   "pillar_ic_3m": {
+    "quality": {
+     "months": 0
+    },
+    "growth": {
+     "months": 0
+    },
+    "valuation": {
+     "months": 0
+    },
+    "health": {
+     "months": 65,
+     "mean": 0.03,
+     "t": 1.08,
+     "positive": 53.8
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 65,
+     "mean": 0.07,
+     "t": 3.59,
+     "positive": 73.8
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 65,
+     "mean": 0.016,
+     "t": 0.87,
+     "positive": 55.4
+    }
+   },
+   "pillar_ic_6m": {
+    "quality": {
+     "months": 0
+    },
+    "growth": {
+     "months": 0
+    },
+    "valuation": {
+     "months": 0
+    },
+    "health": {
+     "months": 65,
+     "mean": 0.013,
+     "t": 0.45,
+     "positive": 58.5
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 65,
+     "mean": 0.107,
+     "t": 5.83,
+     "positive": 78.5
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 65,
+     "mean": 0.009,
+     "t": 0.51,
+     "positive": 63.1
+    }
+   },
+   "lt_ic_6m": {
+    "months": 65,
+    "mean": 0.013,
+    "t": 0.45,
+    "positive": 58.5
+   },
+   "st_ic_3m": {
+    "months": 65,
+    "mean": 0.073,
+    "t": 3.82,
+    "positive": 72.3
+   }
+  },
+  "all": {
+   "rows": 25583,
+   "months": 107,
+   "first": "2018-01-31",
+   "last": "2026-11-30",
+   "by_verdict": {
+    "BUY": {
+     "1m": {
+      "n": 1674,
+      "mean": 1.54,
+      "median": 0.45,
+      "hit": 52.4
+     },
+     "3m": {
+      "n": 1660,
+      "mean": 3.42,
+      "median": 0.31,
+      "hit": 51.4
+     },
+     "6m": {
+      "n": 1598,
+      "mean": 7.25,
+      "median": 1.34,
+      "hit": 52.7
+     },
+     "12m": {
+      "n": 1431,
+      "mean": 10.78,
+      "median": 1.43,
+      "hit": 52.6
+     },
+     "share": 6.6
+    },
+    "WATCH": {
+     "1m": {
+      "n": 17569,
+      "mean": 0.91,
+      "median": -0.02,
+      "hit": 49.9
+     },
+     "3m": {
+      "n": 17251,
+      "mean": 2.81,
+      "median": 0.31,
+      "hit": 50.9
+     },
+     "6m": {
+      "n": 16723,
+      "mean": 6.87,
+      "median": 1.24,
+      "hit": 52.5
+     },
+     "12m": {
+      "n": 15798,
+      "mean": 16.83,
+      "median": 2.58,
+      "hit": 53.3
+     },
+     "share": 69.3
+    },
+    "SELL": {
+     "1m": {
+      "n": 6074,
+      "mean": 0.74,
+      "median": -0.34,
+      "hit": 48.4
+     },
+     "3m": {
+      "n": 5874,
+      "mean": 1.7,
+      "median": -1.08,
+      "hit": 47.3
+     },
+     "6m": {
+      "n": 5666,
+      "mean": 4.12,
+      "median": -1.74,
+      "hit": 47.3
+     },
+     "12m": {
+      "n": 5162,
+      "mean": 18.86,
+      "median": 0.52,
+      "hit": 50.6
+     },
+     "share": 24.0
+    }
+   },
+   "quintiles_3m": [
+    {
+     "quintile": 1,
+     "n": 5000,
+     "mean": 1.86,
+     "median": -1.33,
+     "hit": 46.6
+    },
+    {
+     "quintile": 2,
+     "n": 4936,
+     "mean": 2.52,
+     "median": -0.52,
+     "hit": 48.7
+    },
+    {
+     "quintile": 3,
+     "n": 4939,
+     "mean": 2.67,
+     "median": 0.17,
+     "hit": 50.5
+    },
+    {
+     "quintile": 4,
+     "n": 4936,
+     "mean": 2.95,
+     "median": 0.59,
+     "hit": 51.8
+    },
+    {
+     "quintile": 5,
+     "n": 4974,
+     "mean": 2.93,
+     "median": 0.81,
+     "hit": 52.9
+    }
+   ],
+   "quintiles_6m": [
+    {
+     "quintile": 1,
+     "n": 4838,
+     "mean": 4.84,
+     "median": -1.86,
+     "hit": 46.9
+    },
+    {
+     "quintile": 2,
+     "n": 4777,
+     "mean": 6.02,
+     "median": -0.5,
+     "hit": 49.0
+    },
+    {
+     "quintile": 3,
+     "n": 4780,
+     "mean": 6.76,
+     "median": 0.7,
+     "hit": 51.4
+    },
+    {
+     "quintile": 4,
+     "n": 4777,
+     "mean": 7.02,
+     "median": 1.91,
+     "hit": 53.9
+    },
+    {
+     "quintile": 5,
+     "n": 4815,
+     "mean": 6.59,
+     "median": 2.25,
+     "hit": 55.1
+    }
+   ],
+   "ic": {
+    "1m": {
+     "months": 106,
+     "mean": 0.033,
+     "t": 1.69,
+     "positive": 61.3
+    },
+    "3m": {
+     "months": 104,
+     "mean": 0.06,
+     "t": 3.19,
+     "positive": 64.4
+    },
+    "6m": {
+     "months": 101,
+     "mean": 0.075,
+     "t": 4.15,
+     "positive": 62.4
+    },
+    "12m": {
+     "months": 95,
+     "mean": 0.061,
+     "t": 3.46,
+     "positive": 64.2
+    }
+   },
+   "pillar_ic_3m": {
+    "quality": {
+     "months": 39,
+     "mean": -0.002,
+     "t": -0.13,
+     "positive": 51.3
+    },
+    "growth": {
+     "months": 27,
+     "mean": 0.037,
+     "t": 1.91,
+     "positive": 70.4
+    },
+    "valuation": {
+     "months": 39,
+     "mean": 0.022,
+     "t": 1.12,
+     "positive": 64.1
+    },
+    "health": {
+     "months": 104,
+     "mean": -0.003,
+     "t": -0.18,
+     "positive": 48.1
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 104,
+     "mean": 0.072,
+     "t": 4.65,
+     "positive": 72.1
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 104,
+     "mean": 0.025,
+     "t": 1.8,
+     "positive": 57.7
+    }
+   },
+   "pillar_ic_6m": {
+    "quality": {
+     "months": 36,
+     "mean": -0.006,
+     "t": -0.37,
+     "positive": 55.6
+    },
+    "growth": {
+     "months": 24,
+     "mean": 0.057,
+     "t": 3.01,
+     "positive": 62.5
+    },
+    "valuation": {
+     "months": 36,
+     "mean": 0.021,
+     "t": 1.07,
+     "positive": 55.6
+    },
+    "health": {
+     "months": 101,
+     "mean": -0.018,
+     "t": -0.89,
+     "positive": 47.5
+    },
+    "governance": {
+     "months": 0
+    },
+    "momentum": {
+     "months": 101,
+     "mean": 0.105,
+     "t": 7.22,
+     "positive": 77.2
+    },
+    "revisions": {
+     "months": 0
+    },
+    "macro": {
+     "months": 101,
+     "mean": 0.024,
+     "t": 1.7,
+     "positive": 61.4
+    }
+   },
+   "lt_ic_6m": {
+    "months": 101,
+    "mean": 0.013,
+    "t": 0.65,
+    "positive": 59.4
+   },
+   "st_ic_3m": {
+    "months": 104,
+    "mean": 0.075,
+    "t": 4.95,
+    "positive": 72.1
+   }
+  }
+ },
+ "variants": {
+  "split_month": "2024-07-31",
+  "results": {
+   "current": {
+    "weights": {
+     "long_term": {
+      "quality": 0.2,
+      "growth": 0.3,
+      "valuation": 0.3,
+      "health": 0.08,
+      "governance": 0.12
+     },
+     "short_term": {
+      "momentum": 0.6,
+      "revisions": 0.25,
+      "macro": 0.15
+     },
+     "blend_long_term": 0.5
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.084,
+     "t": 3.82,
+     "positive": 76.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.041,
+     "t": 1.52,
+     "positive": 57.7
+    },
+    "test_top_minus_bottom_3m": 0.66
+   },
+   "v5_original": {
+    "weights": {
+     "long_term": {
+      "quality": 0.26,
+      "growth": 0.2,
+      "valuation": 0.24,
+      "health": 0.15,
+      "governance": 0.15
+     },
+     "short_term": {
+      "momentum": 0.42,
+      "revisions": 0.28,
+      "macro": 0.3
+     },
+     "blend_long_term": 0.65
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.038,
+     "t": 2.06,
+     "positive": 68.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.025,
+     "t": 1.08,
+     "positive": 61.5
+    },
+    "test_top_minus_bottom_3m": 0.38
+   },
+   "equal": {
+    "weights": {
+     "long_term": {
+      "quality": 1,
+      "growth": 1,
+      "valuation": 1,
+      "health": 1,
+      "governance": 1
+     },
+     "short_term": {
+      "momentum": 1,
+      "revisions": 1,
+      "macro": 1
+     },
+     "blend_long_term": 0.5
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.046,
+     "t": 2.37,
+     "positive": 68.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.033,
+     "t": 1.28,
+     "positive": 61.5
+    },
+    "test_top_minus_bottom_3m": 0.57
+   },
+   "fundamentals_only": {
+    "weights": {
+     "long_term": {
+      "quality": 0.2,
+      "growth": 0.3,
+      "valuation": 0.3,
+      "health": 0.08,
+      "governance": 0.12
+     },
+     "short_term": {
+      "momentum": 0.6,
+      "revisions": 0.25,
+      "macro": 0.15
+     },
+     "blend_long_term": 1.0
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.021,
+     "t": 0.97,
+     "positive": 68.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.015,
+     "t": 1.26,
+     "positive": 65.4
+    },
+    "test_top_minus_bottom_3m": 0.04
+   },
+   "price_only": {
+    "weights": {
+     "long_term": {
+      "quality": 0.2,
+      "growth": 0.3,
+      "valuation": 0.3,
+      "health": 0.08,
+      "governance": 0.12
+     },
+     "short_term": {
+      "momentum": 0.6,
+      "revisions": 0.25,
+      "macro": 0.15
+     },
+     "blend_long_term": 0.0
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.104,
+     "t": 3.47,
+     "positive": 76.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.042,
+     "t": 1.5,
+     "positive": 65.4
+    },
+    "test_top_minus_bottom_3m": 1.52
+   },
+   "ic_tuned_on_first_half": {
+    "weights": {
+     "long_term": {
+      "quality": 0.02,
+      "growth": 0.02,
+      "valuation": 0.089,
+      "health": 0.02,
+      "governance": 0.02
+     },
+     "short_term": {
+      "momentum": 0.103,
+      "revisions": 0.02,
+      "macro": 0.02
+     },
+     "blend_long_term": 0.5
+    },
+    "train_ic_3m": {
+     "months": 25,
+     "mean": 0.091,
+     "t": 3.8,
+     "positive": 76.0
+    },
+    "test_ic_3m": {
+     "months": 26,
+     "mean": 0.025,
+     "t": 0.79,
+     "positive": 53.8
+    },
+    "test_top_minus_bottom_3m": 0.01
+   }
+  },
+  "train_pillar_ic_3m": {
+   "quality": -0.025,
+   "growth": 0,
+   "valuation": 0.089,
+   "health": -0.058,
+   "governance": 0,
+   "momentum": 0.103,
+   "revisions": 0,
+   "macro": 0.01
+  }
+ },
+ "meta": {
+  "universe": 274,
+  "stocks_with_prices": 268,
+  "rebalances": 119,
+  "first": "2017-01-31",
+  "last": "2026-11-30",
+  "annual_lag_days": 75,
+  "quarter_lag_days": 50,
+  "generated": "2026-12-17T16:35:00",
+  "engine": "Sentinel Rating v5.1"
+ }
+}

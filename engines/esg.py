@@ -1,17 +1,21 @@
-"""Alpha Sentinel Institutional SEBI BRSR ESG & Qualitative Management Intelligence Engine.
+"""Alpha Sentinel - ESG and management-quality data.
 
-Provides institutional-grade Environmental, Social, and Governance (ESG) analytics
-grounded in SEBI's Business Responsibility & Sustainability Reporting (BRSR) framework,
-alongside a deep qualitative management evaluation layer (Capital Allocation, Promoter
-Integrity, Concall Transparency, and Minority Shareholder Alignment).
+Two honest sources, clearly labelled:
+
+1. Yahoo Finance ESG risk scores (Sustainalytics), fetched live where Yahoo
+   publishes them. Lower risk score = better. Converted to a 0-100 "quality"
+   score as 100 - 2 x risk (capped) so it sits on the same scale as the rest.
+2. A small hand-curated profile for a few large caps (manually entered from
+   annual reports / BRSR; values are not linked to a specific filing and
+   should be checked against the latest BRSR before relying on them).
+
+Every other stock gets ``available: False`` - no invented template values.
+Official BRSR filings: see the NSE link in the governance block.
 """
 from __future__ import annotations
 
-import math
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional
 
-
-# Curated Ground-Truth Institutional BRSR & Management Profiles for Major Indian Securities
 INDIAN_EQUITIES_ESG_MGMT_REGISTRY: Dict[str, Dict[str, Any]] = {
     "RELIANCE": {
         "esg_score": 82,
@@ -404,179 +408,83 @@ INDIAN_EQUITIES_ESG_MGMT_REGISTRY: Dict[str, Dict[str, Any]] = {
     }
 }
 
-
-def _calculate_esg_grade(score: int) -> str:
-    if score >= 90:
-        return "AAA"
-    if score >= 80:
-        return "AA"
-    if score >= 70:
-        return "A"
-    if score >= 60:
-        return "BBB"
-    if score >= 50:
-        return "BB"
-    if score >= 40:
-        return "B"
+def esg_grade(score: Optional[float]) -> Optional[str]:
+    if score is None:
+        return None
+    for cut, g in ((90, "AAA"), (80, "AA"), (70, "A"), (60, "BBB"), (50, "BB"), (40, "B")):
+        if score >= cut:
+            return g
     return "CCC"
 
 
-def _calculate_mgmt_grade(score: int) -> str:
-    if score >= 90:
-        return "Gold Standard"
-    if score >= 78:
-        return "High Quality"
-    if score >= 60:
-        return "Moderate"
-    if score >= 45:
-        return "Scrutiny Required"
+def mgmt_grade(score: Optional[float]) -> Optional[str]:
+    if score is None:
+        return None
+    for cut, g in ((90, "Gold Standard"), (78, "High Quality"), (60, "Moderate"), (45, "Scrutiny Required")):
+        if score >= cut:
+            return g
     return "Governance Red Flag"
 
 
-class ESGEngine:
-    """SEBI BRSR Institutional Environmental, Social, and Governance Engine."""
+RISK_BANDS = [(10, "Negligible"), (20, "Low"), (30, "Medium"), (40, "High")]
 
-    @staticmethod
-    def evaluate_security(symbol: str, sector: str = "Diversified", name: Optional[str] = None) -> Dict[str, Any]:
-        """Return full BRSR ESG score, pillar breakdown, and key metrics."""
-        clean_sym = symbol.replace(".NS", "").replace(".BO", "").strip().upper()
 
-        if clean_sym in INDIAN_EQUITIES_ESG_MGMT_REGISTRY:
-            reg = INDIAN_EQUITIES_ESG_MGMT_REGISTRY[clean_sym]
-            return {
-                "symbol": clean_sym,
-                "esg_score": reg["esg_score"],
-                "esg_grade": reg["esg_grade"],
-                "pillars": reg["pillars"],
-                "data_source": "SEBI BRSR Core Annual Filing & Statutory Disclosures",
-                "is_verified": True
-            }
+def risk_band(risk: Optional[float]) -> Optional[str]:
+    if risk is None:
+        return None
+    for cut, name in RISK_BANDS:
+        if risk < cut:
+            return name
+    return "Severe"
 
-        # Calibrated baseline synthesizer for dynamic Indian equities
-        sec_lower = sector.lower()
-        if any(s in sec_lower for s in ["tech", "software", "it"]):
-            e_score, s_score, g_score = 88, 86, 88
-            renewable_pct, gender_pct = 55.0, 34.0
-            ghg_intensity = "18.5 tCO2e/₹Cr"
-            e_summary = "Low asset-intensity footprint with active renewable power procurement."
-        elif any(s in sec_lower for s in ["finance", "bank", "nbfc"]):
-            e_score, s_score, g_score = 80, 84, 86
-            renewable_pct, gender_pct = 30.0, 22.5
-            ghg_intensity = "9.2 tCO2e/₹Cr"
-            e_summary = "Operational greening across branches; ESG loan portfolio integration."
-        elif any(s in sec_lower for s in ["energy", "oil", "metal", "mining"]):
-            e_score, s_score, g_score = 68, 76, 78
-            renewable_pct, gender_pct = 22.0, 14.5
-            ghg_intensity = "480 tCO2e/₹Cr"
-            e_summary = "High baseline industrial emissions with ongoing decarbonization and recycling programs."
-        else:
-            e_score, s_score, g_score = 75, 78, 80
-            renewable_pct, gender_pct = 28.0, 18.0
-            ghg_intensity = "65.0 tCO2e/₹Cr"
-            e_summary = "Standard BRSR compliance adhering to SEBI 9 Core Principles."
 
-        composite = round((e_score * 0.30) + (s_score * 0.30) + (g_score * 0.40))
-        grade = _calculate_esg_grade(composite)
+def get_esg_and_management_bundle(symbol: str, sector: str = "", yahoo_esg: Optional[Dict[str, Any]] = None,
+                                  **_: Any) -> Dict[str, Any]:
+    sym = symbol.replace(".NS", "").replace(".BO", "").strip().upper()
+    reg = INDIAN_EQUITIES_ESG_MGMT_REGISTRY.get(sym)
+    y = yahoo_esg or {}
 
-        return {
-            "symbol": clean_sym,
-            "esg_score": composite,
-            "esg_grade": grade,
-            "pillars": {
-                "environmental": {
-                    "score": e_score,
-                    "scope_1_2_ghg_intensity": ghg_intensity,
-                    "renewable_energy_pct": renewable_pct,
-                    "water_recycled_pct": 72.0,
-                    "zero_waste_landfill_certified": True,
-                    "epr_compliance_pct": 100.0,
-                    "summary": e_summary
-                },
-                "social": {
-                    "score": s_score,
-                    "gender_diversity_pct": gender_pct,
-                    "median_remuneration_ratio": "1:185",
-                    "csr_spend_pct_net_profit": 2.05,
-                    "csr_amount_cr": 45.0,
-                    "ltifr_safety_rate": 0.08,
-                    "summary": "Mandatory 2% CSR compliance fulfilled; standard health, safety, and training policies."
-                },
-                "governance": {
-                    "score": g_score,
-                    "board_independence_pct": 50.0,
-                    "chairman_md_split": True,
-                    "promoter_pledge_pct": 0.0,
-                    "auditor_quality": "Reputed Statutory Auditor",
-                    "rpt_scrutiny_status": "Clean",
-                    "summary": "Adheres to SEBI LODR corporate governance standards with zero promoter pledging reported."
-                }
+    esg: Dict[str, Any] = {"symbol": sym, "available": False, "sources": []}
+    if y.get("totalEsg") is not None:
+        risk = y["totalEsg"]
+        esg.update({
+            "available": True,
+            "risk_score": round(risk, 1),
+            "risk_band": risk_band(risk),
+            "risk_pillars": {
+                "environment": y.get("environmentScore"),
+                "social": y.get("socialScore"),
+                "governance": y.get("governanceScore"),
             },
-            "data_source": "BRSR Industry Model & Regulatory Filings",
-            "is_verified": False
+            "controversy_level": y.get("highestControversy"),
+            "peer_group": y.get("peerGroup"),
+            "percentile": y.get("percentile"),
+            "rating_period": f"{int(y['ratingMonth'])}/{int(y['ratingYear'])}" if y.get("ratingYear") and y.get("ratingMonth") else None,
+            "esg_score": max(0, min(100, round(100 - 2 * risk))),
+        })
+        esg["sources"].append("Sustainalytics ESG risk via Yahoo Finance")
+    if reg:
+        esg.update({
+            "available": True,
+            "pillars": reg["pillars"],
+            "curated_score": reg["esg_score"],
+            "curated_grade": reg["esg_grade"],
+        })
+        esg.setdefault("esg_score", reg["esg_score"])
+        esg["sources"].append("Hand-curated BRSR profile (manual entry, verify against latest filing)")
+    esg["esg_grade"] = esg_grade(esg.get("esg_score"))
+    esg["is_verified"] = y.get("totalEsg") is not None  # third-party data, not manual
+    if not esg["available"]:
+        esg["note"] = "No ESG data published for this company on Yahoo Finance and no curated profile. See the BRSR link."
+
+    mgmt: Dict[str, Any] = {"symbol": sym, "available": False}
+    if reg:
+        mgmt = {
+            "symbol": sym, "available": True,
+            "mgmt_score": reg["mgmt_score"], "mgmt_grade": reg["mgmt_grade"],
+            "qualitative": reg["management_qualitative"],
+            "source": "Hand-curated assessment (subjective, manual entry)",
         }
-
-
-class ManagementEngine:
-    """Institutional Qualitative Management & Governance Intelligence Engine."""
-
-    @staticmethod
-    def evaluate_management(symbol: str, sector: str = "Diversified", name: Optional[str] = None) -> Dict[str, Any]:
-        """Return deep qualitative management analysis, track record, and red flags."""
-        clean_sym = symbol.replace(".NS", "").replace(".BO", "").strip().upper()
-
-        if clean_sym in INDIAN_EQUITIES_ESG_MGMT_REGISTRY:
-            reg = INDIAN_EQUITIES_ESG_MGMT_REGISTRY[clean_sym]
-            return {
-                "symbol": clean_sym,
-                "mgmt_score": reg["mgmt_score"],
-                "mgmt_grade": reg["mgmt_grade"],
-                "qualitative": reg["management_qualitative"],
-                "is_verified": True
-            }
-
-        # Dynamic heuristic qualitative profile
-        sec_lower = sector.lower()
-        cap_score = 78
-        prom_score = 80
-        concall_score = 75
-        minority_score = 78
-
-        composite = round((cap_score * 0.35) + (prom_score * 0.30) + (concall_score * 0.20) + (minority_score * 0.15))
-        grade = _calculate_mgmt_grade(composite)
-
-        return {
-            "symbol": clean_sym,
-            "mgmt_score": composite,
-            "mgmt_grade": grade,
-            "qualitative": {
-                "capital_allocation_score": cap_score,
-                "capital_allocation_verdict": "Disciplined",
-                "capital_allocation_thesis": "Prudent reinvestment rate maintaining balanced debt metrics and steady asset turns.",
-                "promoter_integrity_score": prom_score,
-                "promoter_integrity_verdict": "Clean Track Record",
-                "promoter_integrity_thesis": "No adverse regulatory actions or forensic audit flags detected in recent statutory filings.",
-                "concall_transparency_score": concall_score,
-                "concall_transparency_verdict": "Standard Disclosures",
-                "concall_transparency_thesis": "Quarterly conference calls held with standard financial commentary and analyst participation.",
-                "minority_shareholder_alignment_score": minority_score,
-                "minority_shareholder_alignment_verdict": "Aligned",
-                "minority_shareholder_alignment_thesis": "Consistent dividend distribution policy in line with profitability.",
-                "key_strengths": [
-                    "Stable management leadership with clean statutory compliance",
-                    "Predictable capital allocation without aggressive unproven acquisitions"
-                ],
-                "governance_red_flags": []
-            },
-            "is_verified": False
-        }
-
-
-def get_esg_and_management_bundle(symbol: str, sector: str = "Diversified", name: Optional[str] = None) -> Dict[str, Any]:
-    """Assemble composite ESG and Qualitative Management data bundle for any equity."""
-    esg_data = ESGEngine.evaluate_security(symbol, sector=sector, name=name)
-    mgmt_data = ManagementEngine.evaluate_management(symbol, sector=sector, name=name)
-
-    return {
-        "esg": esg_data,
-        "management": mgmt_data
-    }
+    else:
+        mgmt["note"] = "No management-quality assessment for this company."
+    return {"esg": esg, "management": mgmt}

@@ -1,110 +1,109 @@
-"""Alpha Sentinel LLM Debate Engine with Gemini Integration and Grounding Verification."""
+"""Alpha Sentinel - optional Gemini narrative layer.
+
+Design: the deterministic engine makes the decision (scores, verdict,
+governance gate). Gemini, when a key is configured, only writes a short
+analyst-style explanation of that decision. Its text is then checked by
+``verify_grounding`` against named evidence fields; any unverified figure is
+listed and the narrative is flagged.
+
+Config (.env): GEMINI_API_KEY, optional GEMINI_MODEL (default
+gemini-2.5-flash). The old gemini-1.5-flash model was retired by Google in
+September 2025, which is why earlier versions silently fell back to rules.
+"""
 from __future__ import annotations
 
 import json
+import logging
 import os
-import re
 from typing import Any, Dict, Optional
+
 import requests
 
-from scoring import evaluate_deterministic, verify_grounding
+import methodology
+from scoring import verify_grounding
 
-ALPHA_SENTINEL_PROMPT = """You are Alpha Sentinel, an institutional quant research workstation panel analyzing Indian equities (NSE/BSE).
+logger = logging.getLogger("alpha_sentinel.llm")
 
-Debate the provided stock evidence bundle (including SEBI BRSR ESG disclosures and qualitative management track record) and return a single valid JSON object formatted EXACTLY as:
-{
-  "scores": {
-    "scout": {
-      "score": <0-100 integer>,
-      "reasons": ["<dense momentum / volume observation, max 20 words>"]
-    },
-    "technician": {
-      "score": <0-100 integer>,
-      "reasons": ["<moving average / RSI / trend observation, max 20 words>"]
-    },
-    "fundamentalist": {
-      "score": <0-100 integer>,
-      "reasons": ["<valuation / margin / capital allocation point, max 20 words>"]
-    },
-    "newsdesk": {
-      "score": <0-100 integer>,
-      "reasons": ["<headline catalyst / sentiment summary, max 20 words>"]
-    },
-    "esg_guardian": {
-      "score": <0-100 integer>,
-      "reasons": ["<SEBI BRSR / promoter pledge / management integrity observation, max 20 words>"]
-    },
-    "bull": {
-      "score": <0-100 conviction>,
-      "reasons": ["<primary thesis to buy, max 25 words>"]
-    },
-    "bear": {
-      "score": <0-100 conviction>,
-      "reasons": ["<primary downside risk / vulnerability / governance flag, max 25 words>"]
+DEFAULT_MODEL = "gemini-2.5-flash"
+_last_error: Optional[str] = None
+
+PROMPT = """You are a sell-side equity analyst covering Indian listed companies.
+A rule-based engine has already scored the stock below and issued a verdict.
+Write a concise explanation of that verdict for a portfolio manager.
+
+Rules:
+- Do NOT change or second-guess the verdict; explain it.
+- 3 short paragraphs, max 110 words total: (1) what drives the call,
+  (2) the main risk, (3) what would change the call.
+- Plain, specific language. No hype words.
+- Only use numbers that appear in the DATA block, copied exactly. If a
+  number is not there, describe it in words instead.
+- Plain text. No headings, no bullet points, no markdown.
+
+DATA:
+{data}
+"""
+
+
+def _compact(bundle: Dict[str, Any], analysis: Dict[str, Any]) -> Dict[str, Any]:
+    d = analysis["decision"]
+    fv = analysis.get("fair_value") or {}
+    return {
+        "company": bundle.get("name"), "symbol": bundle.get("symbol"), "sector": bundle.get("sector"),
+        "verdict": d["verdict"], "conviction": d["conviction"], "scores": d["scores"],
+        "style": d["style"]["label"], "red_flags": [f["text"] for f in d["red_flags"]],
+        "pillars": {k: p["score"] for k, p in analysis["pillars"].items()},
+        "fair_value": {k: fv.get(k) for k in ("value", "buy_below", "uncertainty", "band")},
+        "price": bundle.get("price", {}).get("live"),
+        "valuation": {k: bundle.get("valuation", {}).get(k) for k in ("pe", "pb", "ev_ebitda")},
+        "ratios": {k: bundle.get("ratios", {}).get(k) for k in ("roe", "roce", "revenue_growth", "eps_growth", "debt_to_equity")},
+        "market": (bundle.get("macro") or {}).get("regime", {}).get("label"),
+        "what_would_change": d["what_would_change"],
     }
-  },
-  "verdict": {
-    "winner": "Bull" | "Bear",
-    "verdict": "BUY" | "WATCH" | "AVOID",
-    "confidence": <1-10 integer>,
-    "rationale": "<institutional judge summary, max 2 concise sentences>",
-    "key_catalyst": "<top fundamental/technical/governance catalyst>",
-    "bull_score": <same as bull score>,
-    "bear_score": <same as bear score>,
-    "net": <bull_score - bear_score>
-  }
-}
-
-RULES:
-1. BUY requires favorable risk/reward with confirmed volume / momentum leadership AND clean governance. Confidence 7-10.
-2. WATCH if constructive but consolidating or awaiting confirmation. Confidence 4-6.
-3. AVOID if negative trend, heavy drawdown, severe governance/promoter risks, or negative news drag. Confidence 6-9.
-4. GOVERNANCE GATING: If promoter pledging is high (>10%) or governance is compromised, cap the verdict to WATCH or AVOID.
-5. STRICT GROUNDING: Every number cited MUST exist in the evidence. If missing, say 'data unavailable'.
-6. Return ONLY the raw JSON object."""
 
 
-def _call_gemini_api(api_key: str, evidence: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
-    prompt = (
-        f"{ALPHA_SENTINEL_PROMPT}\n\n"
-        f"STOCK EVIDENCE BUNDLE:\n"
-        f"{json.dumps(evidence, indent=2)}\n\n"
-        f"Analyze this security and return the JSON debate output."
-    )
+def llm_status() -> Dict[str, Any]:
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    return {"configured": bool(key), "model": os.getenv("GEMINI_MODEL", DEFAULT_MODEL) if key else None,
+            "last_error": _last_error}
+
+
+def _narrate(bundle: Dict[str, Any], analysis: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    global _last_error
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key:
+        return None
+    model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}
+        "contents": [{"parts": [{"text": PROMPT.format(data=json.dumps(_compact(bundle, analysis), default=str))}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 400},
     }
     try:
-        resp = requests.post(url, json=payload, timeout=20)
-        if resp.status_code != 200:
+        r = requests.post(url, json=payload, timeout=20, headers={"x-goog-api-key": key})
+        if r.status_code != 200:
+            _last_error = f"HTTP {r.status_code} from {model}"
+            logger.warning("Gemini narrative failed: %s", _last_error)
             return None
-        data = resp.json()
-        candidates = data.get("candidates", [])
-        if not candidates:
+        parts = r.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        text = " ".join(p.get("text", "") for p in parts).strip()
+        if not text:
+            _last_error = "empty response"
             return None
-        text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-        cleaned = re.sub(r"^```json\s*", "", text.strip())
-        cleaned = re.sub(r"\s*```$", "", cleaned)
-        parsed = json.loads(cleaned)
-        if "scores" in parsed and "verdict" in parsed:
-            parsed["verdict"]["engine"] = "gemini"
-            return parsed
-    except Exception:
+        _last_error = None
+        ok, bad = verify_grounding(bundle, text, analysis)
+        return {"text": text, "model": model, "grounded": ok, "unverified_figures": bad}
+    except (requests.RequestException, ValueError, KeyError, IndexError) as e:
+        _last_error = str(e)[:200]
+        logger.warning("Gemini narrative error: %s", e)
         return None
-    return None
 
 
-def evaluate_stock(evidence: Dict[str, Any], prefer_llm: bool = True) -> Dict[str, Any]:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if prefer_llm and api_key:
-        llm_result = _call_gemini_api(api_key, evidence)
-        if llm_result:
-            text_to_check = f"{llm_result.get('verdict', {}).get('rationale', '')} {llm_result.get('verdict', {}).get('key_catalyst', '')}"
-            is_grounded, ungrounded = verify_grounding(evidence, text_to_check)
-            if not is_grounded:
-                llm_result["verdict"]["grounding_warning"] = f"Unverified figures cited: {', '.join(ungrounded)}"
-            return llm_result
-
-    return evaluate_deterministic(evidence)
+def evaluate_stock(bundle: Dict[str, Any], prefer_llm: bool = True) -> Dict[str, Any]:
+    analysis = methodology.evaluate(bundle)
+    if prefer_llm:
+        narrative = _narrate(bundle, analysis)
+        if narrative:
+            analysis["narrative"] = narrative
+            analysis["verdict"]["engine"] = f"{methodology.ENGINE} + {narrative['model']} narrative"
+    return analysis

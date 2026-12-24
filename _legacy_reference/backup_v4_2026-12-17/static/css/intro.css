@@ -1,0 +1,66 @@
+/* =====================================================================
+   ALPHA SENTINEL · intro v4 — "noise → signal"
+   A WebGL particle field (no footage): a singularity ignites into a
+   market-noise galaxy, the particles stream into a 3D chart of the real
+   NIFTY 50, collapse into the logo, and the terminal opens from it.
+   ===================================================================== */
+#intro { position: fixed; inset: 0; z-index: 10000; background: #050506; overflow: hidden; cursor: default; color: #ecebe7; font-family: "Geist", -apple-system, sans-serif; }
+#intro.hidden { display: none; }
+#intro-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* film-like finish on top of the render */
+.i-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.65) 100%); }
+.i-scan { position: absolute; inset: 0; pointer-events: none; opacity: .05; background: repeating-linear-gradient(0deg, rgba(255,255,255,.6) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
+
+/* HUD */
+.i-hud { position: absolute; inset: 22px; pointer-events: none; font: 500 10.5px/1.5 "Geist Mono", ui-monospace, monospace; letter-spacing: .14em; color: rgba(236,235,231,.5); text-transform: uppercase; }
+.i-hud > div { position: absolute; display: flex; gap: 14px; align-items: center; }
+.i-hud .tl { top: 0; left: 0; } .i-hud .tr { top: 0; right: 0; } .i-hud .bl { bottom: 0; left: 0; } .i-hud .br { bottom: 0; right: 0; }
+.i-hud b { color: #ecebe7; font-weight: 500; }
+.i-hud .acc { color: #e2a63b; }
+.i-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(236,235,231,.35); border-style: solid; border-width: 0; }
+.i-corner.a { top: 36px; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.i-corner.b { top: 36px; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.i-corner.c { bottom: 30px; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.i-corner.d { bottom: 30px; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.i-pct { font-variant-numeric: tabular-nums; min-width: 3.2ch; text-align: right; }
+.i-bar { width: 120px; height: 1px; background: rgba(236,235,231,.15); position: relative; overflow: hidden; display: inline-block; }
+.i-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #e2a63b; }
+
+/* crosshair at ignition */
+.i-cross { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; pointer-events: none; }
+.i-cross::before, .i-cross::after { content: ""; position: absolute; background: rgba(236,235,231,.5); }
+.i-cross::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.i-cross::after { top: 50%; left: 0; right: 0; height: 1px; }
+
+/* captions */
+.i-line { position: absolute; left: 0; right: 0; bottom: 15vh; text-align: center; pointer-events: none; font-size: clamp(20px, 2.1vw, 30px); font-weight: 500; letter-spacing: -.025em; color: #ecebe7; }
+.i-line .w { display: inline-block; opacity: 0; will-change: transform, opacity, filter; }
+.i-line .dim { color: rgba(236,235,231,.45); }
+
+/* chart label pinned to the 3D chart */
+.i-chart { position: absolute; left: 9vw; top: 17vh; pointer-events: none; opacity: 0; }
+.i-chart .k { font: 500 10.5px "Geist Mono", monospace; letter-spacing: .14em; color: rgba(236,235,231,.55); text-transform: uppercase; }
+.i-chart .v { font: 500 clamp(30px, 3.6vw, 52px)/1.05 "Geist Mono", monospace; letter-spacing: -.04em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.i-chart .c { font: 500 14px "Geist Mono", monospace; margin-top: 4px; }
+.i-chart .c.u { color: #3fbf8c; } .i-chart .c.d { color: #ef5d5d; }
+
+/* lockup */
+.i-lockup { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 29px; transform-origin: 0 0; will-change: transform; opacity: 0; }
+.i-mark { width: 64px; height: 64px; overflow: visible; }
+.i-word { font: 600 43.6px/1 "Geist", sans-serif; letter-spacing: -.03em; white-space: nowrap; clip-path: inset(0 100% 0 0); will-change: clip-path; }
+.i-tag { position: absolute; left: 50%; top: calc(50% + 58px); transform: translateX(-50%); font: 500 11px "Geist Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: rgba(236,235,231,.5); opacity: 0; white-space: nowrap; }
+.i-tape { position: absolute; left: 50%; top: calc(50% + 92px); transform: translateX(-50%); display: flex; gap: 22px; font: 400 12px "Geist Mono", monospace; color: rgba(236,235,231,.45); white-space: nowrap; }
+.i-tape span { opacity: 0; }
+.i-tape b { color: #ecebe7; font-weight: 500; margin: 0 6px; }
+.i-tape .u { color: #3fbf8c; } .i-tape .d { color: #ef5d5d; }
+
+/* shockwave */
+.i-ring { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1px solid rgba(226,166,59,.9); opacity: 0; pointer-events: none; box-shadow: 0 0 40px rgba(226,166,59,.35), inset 0 0 30px rgba(226,166,59,.2); }
+
+/* controls */
+.i-skip { position: absolute; right: 22px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: 100% 50%; z-index: 5; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(236,235,231,.16); border-radius: 999px; background: rgba(10,10,11,.4); color: rgba(236,235,231,.7); font: 500 10.5px "Geist Mono", monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: color .2s, border-color .2s, background .2s; }
+.i-skip:hover { color: #fff; border-color: rgba(236,235,231,.45); background: rgba(10,10,11,.7); }
+
+#intro.flying { background: transparent; pointer-events: none; }
+#intro.flying .i-hud, #intro.flying .i-skip, #intro.flying .i-tag, #intro.flying .i-tape, #intro.flying .i-vignette, #intro.flying .i-scan { opacity: 0 !important; transition: opacity .3s; }

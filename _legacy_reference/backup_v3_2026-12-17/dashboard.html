@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alpha Sentinel</title>
+<link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg" />
+<link rel="stylesheet" href="/static/fonts/fonts.css" />
+<link rel="stylesheet" href="/static/css/app.css?v=3" />
+<link rel="stylesheet" href="/static/css/intro.css?v=3" />
+<link rel="preload" as="video" href="/static/media/intro.mp4" type="video/mp4" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 32 32" fill="none"><path d="M4 10.5V4h6.5M21.5 4H28v6.5M28 21.5V28h-6.5M10.5 28H4v-6.5" stroke="currentColor" stroke-width="2"/><path d="M16 7.5v17" stroke="currentColor" stroke-width="1.6"/><rect x="12.75" y="11.5" width="6.5" height="9" fill="var(--accent)"/></symbol>
+    <symbol id="i-research" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l3.5-4 3 2.5 5-6.5"/></symbol>
+    <symbol id="i-screener" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-portfolio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12.5" rx="1.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.6 8.6 0 005.5 7"/><path d="M3.5 3.5V7H7M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.8l2.5 5.2 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10v10M19 5L6 18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.5 8.5L12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V15"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.2 1.2M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.4-5.7L20 8.5M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4l9 16H3z" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M7 10h1M11 10h1M15 10h2M7 14h10" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="loadbar"></div>
+
+<!-- ================= INTRO ================= -->
+<div id="intro" class="hidden" aria-label="Intro">
+  <div class="intro-film" id="intro-film">
+    <video id="intro-video" muted playsinline preload="auto" poster="/static/media/intro-poster.jpg">
+      <source src="/static/media/intro.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="intro-bars"><i class="top"></i><i class="bot"></i></div>
+  <div class="intro-grade"></div>
+  <div class="intro-grain"></div>
+  <div class="intro-caption" id="intro-caption">
+    <div class="cap-meta" id="cap-meta"></div>
+    <div class="cap-line" id="cap-line"></div>
+  </div>
+  <div class="intro-reveal" id="intro-reveal">
+    <div class="reveal-bg" id="reveal-bg"></div>
+    <svg class="intro-wave" id="intro-wave" viewBox="0 0 1600 200" preserveAspectRatio="none"><path id="wave-path" d="" fill="none"/></svg>
+    <div class="reveal-lockup" id="reveal-lockup">
+      <svg class="reveal-mark" id="reveal-mark" viewBox="0 0 32 32" fill="none">
+        <path class="rm-corner" d="M4 10.5V4h6.5M21.5 4H28v6.5M28 21.5V28h-6.5M10.5 28H4v-6.5" stroke="#ECEBE7" stroke-width="1.6"/>
+        <path class="rm-wick" d="M16 7.5v17" stroke="#ECEBE7" stroke-width="1.3"/>
+        <rect class="rm-body" x="12.75" y="11.5" width="6.5" height="9" fill="#E2A63B"/>
+      </svg>
+      <div class="reveal-word" id="reveal-word">Alpha Sentinel</div>
+    </div>
+    <div class="reveal-tape" id="reveal-tape"></div>
+    <div class="reveal-status"><span id="reveal-status">Opening the terminal</span><i class="reveal-bar"><b id="reveal-bar"></b></i></div>
+  </div>
+  <div class="intro-ctrl">
+    <button class="ictl" id="intro-sound" title="Sound"><svg><use href="#i-mute"/></svg></button>
+    <button class="ictl" id="intro-skip">Skip <kbd>esc</kbd></button>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#" data-page="research" aria-label="Alpha Sentinel home">
+      <svg class="brand-mark" id="brand-mark"><use href="#i-mark"/></svg>
+      <span class="brand-word">Alpha Sentinel</span>
+    </a>
+    <div class="search" id="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="q" placeholder="Search a company or NSE symbol" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+      <div class="ac" id="ac"></div>
+    </div>
+    <div class="top-right">
+      <span class="mkt" id="mkt"><i></i><span id="mkt-state">NSE</span></span>
+      <span class="clock mono" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <div class="tape" id="tape-wrap"><div class="tape-track" id="tape"></div></div>
+
+  <div class="shell">
+    <nav class="rail" id="rail">
+      <button class="rail-b active" data-page="research" data-tip="Research  1"><svg><use href="#i-research"/></svg></button>
+      <button class="rail-b" data-page="screener" data-tip="Screener  2"><svg><use href="#i-screener"/></svg></button>
+      <button class="rail-b" data-page="portfolio" data-tip="Portfolio  3"><svg><use href="#i-portfolio"/></svg></button>
+      <button class="rail-b" data-page="history" data-tip="Verdict history  4"><svg><use href="#i-history"/></svg></button>
+      <div class="rail-sp"></div>
+      <button class="rail-b" id="replay-intro" data-tip="Replay intro"><svg><use href="#i-play"/></svg></button>
+      <button class="rail-b" id="keys-btn" data-tip="Shortcuts  ?"><svg><use href="#i-cmd"/></svg></button>
+    </nav>
+
+    <!-- ===================== RESEARCH PAGE ===================== -->
+    <div class="page active" id="page-research">
+      <main class="main">
+        <section class="sec" id="sec">
+          <div class="sec-id">
+            <div class="sec-kicker"><span class="mono" id="h-sym">—</span><span class="dot-sep"></span><span id="h-exch">NSE</span></div>
+            <h1 class="sec-name" id="h-name">Loading</h1>
+            <div class="sec-meta" id="h-meta"></div>
+          </div>
+          <div class="sec-act">
+            <button class="btn" id="h-watch"><svg><use href="#i-star"/></svg><span>Watch</span></button>
+          </div>
+          <div class="sec-px">
+            <div class="px-row"><span class="px mono" id="h-price">—</span><span class="px-chg mono" id="h-chg"></span></div>
+            <div class="px-note" id="h-live"><i></i><span id="h-live-t">Waiting for quote</span></div>
+          </div>
+        </section>
+        <div class="kstrip" id="h-stats"></div>
+
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-view="overview">Overview</button>
+          <button class="tab" data-view="financials">Financials</button>
+          <button class="tab" data-view="peers">Valuation &amp; peers</button>
+          <button class="tab" data-view="technicals">Technicals</button>
+          <button class="tab" data-view="ownership">Ownership &amp; ESG</button>
+          <button class="tab" data-view="news">News</button>
+          <span class="tab-ind" id="tab-ind"></span>
+        </div>
+
+        <div class="views" id="views">
+          <!-- OVERVIEW -->
+          <section class="view active" id="view-overview">
+            <div class="panel">
+              <div class="ph">
+                <h3>Price</h3><span class="sub" id="chart-sub">Daily candles</span>
+                <div class="ph-r"><div class="seg" id="tf-seg"><button data-tf="1d">1D</button><button data-tf="5d">5D</button><button data-tf="1m">1M</button><button data-tf="3m">3M</button><button data-tf="6m">6M</button><button data-tf="1y" class="on">1Y</button><button data-tf="2y">2Y</button><button data-tf="5y">5Y</button><button data-tf="max">Max</button><i class="seg-ind"></i></div></div>
+              </div>
+              <div class="chart-wrap"><div class="legend" id="legend"></div><div class="chart" id="chart"></div><div class="veil" id="chart-veil"><div class="pulse"><i></i><i></i><i></i></div></div></div>
+              <div class="rsi-wrap"><div class="legend" id="rsi-legend"></div><div class="chart" id="rsi-chart"></div></div>
+            </div>
+
+            <div class="panel mt">
+              <div class="ph"><h3>Evidence graph</h3><span class="sub">Data → agents → judge. Click any agent to see its working.</span><div class="ph-r"><span class="tag" id="eg-badge">—</span></div></div>
+              <div class="pb" id="evidence"></div>
+            </div>
+
+            <div class="panel mt">
+              <div class="ph"><h3>Key metrics</h3><span class="sub">Latest fiscal year and trailing twelve months · peer medians from the same industry</span></div>
+              <div class="metrics" id="ov-metrics"></div>
+            </div>
+
+            <div class="panel mt">
+              <div class="ph"><h3>Business</h3><div class="ph-r sub" id="prof-src"></div></div>
+              <div class="biz">
+                <ul class="biz-points" id="prof-points"></ul>
+                <dl class="biz-facts" id="prof-facts"></dl>
+              </div>
+              <details class="biz-full"><summary>Full description</summary><p id="prof-text"></p></details>
+            </div>
+          </section>
+
+          <!-- FINANCIALS -->
+          <section class="view" id="view-financials">
+            <div class="metrics panel" id="ratio-tiles"></div>
+            <div class="panel mt">
+              <div class="ph">
+                <h3>Statements</h3><span class="sub" id="fin-sub"></span>
+                <div class="ph-r">
+                  <div class="seg" id="fin-kind"><button data-k="income" class="on">Income</button><button data-k="balance">Balance sheet</button><button data-k="cashflow">Cash flow</button><i class="seg-ind"></i></div>
+                  <div class="seg" id="fin-freq"><button data-f="annual" class="on">Annual</button><button data-f="quarterly">Quarterly</button><i class="seg-ind"></i></div>
+                </div>
+              </div>
+              <div class="pb" id="fin-chart"></div>
+              <div class="tbl-scroll" id="fin-table"></div>
+              <div class="pf"><span class="src" id="fin-src"></span><button class="btn sm" id="fin-all">Show all line items</button></div>
+            </div>
+          </section>
+
+          <!-- PEERS -->
+          <section class="view" id="view-peers">
+            <div class="panel">
+              <div class="ph"><h3>Relative valuation</h3><span class="sub">Company against the live peer median</span><div class="ph-r src" id="peer-n"></div></div>
+              <div class="tbl-scroll" id="val-table"></div>
+            </div>
+            <div class="grid2 mt">
+              <div class="panel">
+                <div class="ph"><h3>Value vs quality</h3><span class="sub">P/E against return on equity</span></div>
+                <div class="pb" id="peer-scatter"></div>
+              </div>
+              <div class="panel">
+                <div class="ph"><h3>Compare with</h3><span class="sub">Add any NSE symbols</span></div>
+                <div class="pb">
+                  <div class="form-row"><input class="field" id="peer-add" placeholder="e.g. TCS, WIPRO" style="flex:1" /><button class="btn primary" id="peer-add-btn"><svg><use href="#i-plus"/></svg>Add</button></div>
+                  <p class="note mt-s">Peers come from the same sector, ranked by matching industry and then closest market cap. Medians ignore loss-making (negative) multiples.</p>
+                  <div class="chips mt-s" id="peer-chips"></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel mt">
+              <div class="ph"><h3>Peer table</h3><span class="sub">Click a column to sort · click a row to open it</span></div>
+              <div class="tbl-scroll" id="peer-table"></div>
+            </div>
+          </section>
+
+          <!-- TECHNICALS -->
+          <section class="view" id="view-technicals">
+            <div class="metrics panel" id="tech-tiles"></div>
+            <div class="grid2 mt">
+              <div class="panel"><div class="ph"><h3>Returns</h3><span class="sub">Price change over each window</span></div><div class="pb" id="tech-returns"></div></div>
+              <div class="panel"><div class="ph"><h3>Moving averages</h3></div><div class="pb" id="tech-ma"></div></div>
+            </div>
+            <div class="panel mt"><div class="ph"><h3>Signal table</h3><span class="sub">Daily bars · relative volume uses completed sessions only</span></div><div class="tbl-scroll" id="tech-table"></div></div>
+          </section>
+
+          <!-- OWNERSHIP & ESG -->
+          <section class="view" id="view-ownership">
+            <div class="metrics panel" id="own-tiles"></div>
+            <div class="panel mt">
+              <div class="ph"><h3>Who owns the company</h3><span class="sub" id="own-sub">Shareholding pattern filed with NSE each quarter</span><div class="ph-r" id="own-legend"></div></div>
+              <div class="pb" id="own-stack"></div>
+            </div>
+            <div class="grid2 mt">
+              <div class="panel"><div class="ph"><h3>Promoter holding</h3><span class="sub">Zoomed so small changes are visible</span></div><div class="pb" id="own-promoter"></div></div>
+              <div class="panel"><div class="ph"><h3>Largest shareholders</h3><span class="sub" id="own-top-sub">1% or more, latest filing</span></div><div class="pb" id="own-top"></div></div>
+            </div>
+            <div class="panel mt"><div class="ph"><h3>Change by category</h3><span class="sub">Percentage points of total shares</span></div><div class="tbl-scroll" id="own-table"></div></div>
+            <div class="grid2 mt">
+              <div class="panel"><div class="ph"><h3>ESG risk</h3><span class="sub" id="esg-sub"></span></div><div class="pb" id="gov-esg"></div></div>
+              <div class="panel"><div class="ph"><h3>Official filings</h3><span class="sub">Primary sources on nseindia.com</span></div><div class="pb"><div class="links" id="gov-links"></div></div></div>
+            </div>
+            <div class="panel mt"><div class="ph"><h3>BRSR profile &amp; management</h3><span class="sub" id="brsr-sub"></span></div><div class="pb" id="gov-brsr"></div></div>
+          </section>
+
+          <!-- NEWS -->
+          <section class="view" id="view-news">
+            <div class="panel"><div class="ph"><h3>Headlines</h3><span class="sub" id="news-sub"></span><div class="ph-r" id="news-tone"></div></div><div id="news-list"></div></div>
+          </section>
+        </div>
+
+        <div class="research" id="research">
+          <div class="research-card">
+            <div class="rc-top"><svg class="rc-mark"><use href="#i-mark"/></svg><span>Researching</span></div>
+            <div class="rc-sym mono" id="rs-sym">—</div>
+            <ol class="rc-steps" id="rs-steps"></ol>
+            <div class="rc-bar"><i id="rs-bar"></i></div>
+            <div class="rc-foot"><span id="rs-msg">Connecting</span><span class="mono" id="rs-time">0.0s</span></div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="side" id="side">
+        <div class="side-h"><span>Verdict</span><span class="tag" id="engine-chip">Rules engine</span></div>
+        <div class="verdict" id="vcard">
+          <div class="v-top">
+            <div><div class="v-word" id="v-word">—</div><div class="v-meta" id="v-meta">Awaiting analysis</div></div>
+            <div class="ring" title="Confidence out of 10"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="ring-bg"/><circle id="ring-arc" cx="32" cy="32" r="27" class="ring-fg"/></svg><div class="ring-v"><b id="ring-v">–</b><small>/10</small></div></div>
+          </div>
+          <div class="tug">
+            <div class="tug-row"><span>Bull <b class="mono" id="tug-bull">–</b></span><span class="mono" id="tug-net">net –</span><span><b class="mono" id="tug-bear">–</b> Bear</span></div>
+            <div class="tug-bar"><i class="b" id="tug-bull-bar"></i><i class="r" id="tug-bear-bar"></i></div>
+          </div>
+          <div class="gate" id="gate"><svg class="gi"><use href="#i-check"/></svg><div><b>Governance gate</b><span id="gate-t">—</span></div></div>
+          <p class="v-rat" id="v-rat"></p>
+          <div class="v-cat" id="v-cat"></div>
+          <div class="cov"><span>Data coverage</span><i><b id="cov-bar"></b></i><span class="mono" id="cov-t">–</span></div>
+          <button class="btn block" id="open-judge">How the judge decided<svg><use href="#i-chev-r"/></svg></button>
+        </div>
+        <div class="narr hidden" id="narr"><h4>Analyst note</h4><div id="narr-t"></div></div>
+        <div class="side-h"><span>Agent debate</span><span class="src">Open any agent for its working</span></div>
+        <div class="agents" id="agents"></div>
+      </aside>
+    </div>
+
+    <!-- ===================== SCREENER ===================== -->
+    <div class="page" id="page-screener">
+      <main class="main wide">
+        <div class="page-h"><div><h1>Screener</h1><p class="sub" id="scr-sub"></p></div>
+          <div class="page-act"><input class="field" id="wl-add" placeholder="Add symbol" style="width:150px"/><button class="btn primary" id="wl-add-btn"><svg><use href="#i-plus"/></svg>Watch</button><button class="btn" id="scr-refresh"><svg><use href="#i-refresh"/></svg>Refresh</button></div></div>
+        <div class="panel"><div class="ph"><h3>Watchlist</h3></div><div class="tbl-scroll" id="scr-watch"></div></div>
+        <div class="panel mt"><div class="ph"><h3>Movers</h3><span class="sub">Biggest moves in the tracked pool today</span></div><div class="tbl-scroll" id="scr-disc"></div></div>
+      </main>
+    </div>
+
+    <!-- ===================== PORTFOLIO ===================== -->
+    <div class="page" id="page-portfolio">
+      <main class="main wide">
+        <div class="page-h"><div><h1>Portfolio</h1><p class="sub" id="pf-sub">Everything stays on this computer</p></div>
+          <div class="page-act"><button class="btn" id="pf-analyse"><svg><use href="#i-refresh"/></svg>Analyse holdings</button><button class="btn primary" id="pf-import"><svg><use href="#i-upload"/></svg>Import or sync</button></div></div>
+        <div class="metrics panel" id="pf-kpis"></div>
+        <div class="pf-grid mt">
+          <div class="panel">
+            <div class="ph"><h3>Holdings</h3><span class="sub" id="pf-count"></span><div class="ph-r"><button class="btn sm ghost" id="pf-add-toggle"><svg><use href="#i-plus"/></svg>Add manually</button></div></div>
+            <div class="pf-add hidden" id="pf-add-row"><input class="field" id="pf-sym" placeholder="Symbol" style="width:120px"/><input class="field" id="pf-qty" placeholder="Shares" type="number" min="0" step="any" style="width:100px"/><input class="field" id="pf-cost" placeholder="Avg cost ₹" type="number" min="0" step="any" style="width:120px"/><button class="btn primary" id="pf-add">Save</button></div>
+            <div class="tbl-scroll" id="pf-table"></div>
+          </div>
+          <div class="pf-side">
+            <div class="panel"><div class="ph"><h3>Allocation</h3><div class="ph-r"><div class="seg sm" id="alloc-seg"><button data-a="stock" class="on">Stocks</button><button data-a="sector">Sectors</button><i class="seg-ind"></i></div></div></div><div class="pb" id="pf-alloc"></div></div>
+            <div class="panel mt"><div class="ph"><h3>Sentinel view of your book</h3></div><div class="pb" id="pf-verdicts"></div></div>
+            <div class="panel mt"><div class="ph"><h3>Connections</h3></div><div class="pb" id="pf-conn"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===================== HISTORY ===================== -->
+    <div class="page" id="page-history">
+      <main class="main wide">
+        <div class="page-h"><div><h1>Verdict history</h1><p class="sub">Every full analysis is saved locally with its inputs</p></div><div class="page-act"><input class="field" id="au-filter" placeholder="Filter symbol" style="width:160px"/></div></div>
+        <div class="metrics panel" id="au-tiles"></div>
+        <div class="panel mt"><div class="tbl-scroll" id="au-table"></div></div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="statusbar">
+    <span>Data <b id="sb-src">Yahoo Finance · NSE</b></span>
+    <span>Engine <b id="sb-engine">rules</b></span>
+    <span>Last call <b id="sb-lat">–</b></span>
+    <span>Updated <b id="sb-upd">–</b></span>
+    <div class="sb-r"><span id="sb-cache"></span><span>Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span><span>Research tool, not investment advice</span></div>
+  </footer>
+</div>
+
+<!-- agent drawer -->
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-h">
+    <div class="dr-nav" id="dr-nav"></div>
+    <button class="icon-btn" id="dr-close" title="Close (esc)"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="dr-body" id="dr-body"></div>
+</aside>
+
+<!-- import drawer -->
+<aside class="drawer" id="imp" aria-hidden="true">
+  <div class="dr-h"><div class="dr-title">Import or sync holdings</div><button class="icon-btn" data-close="imp"><svg><use href="#i-x"/></svg></button></div>
+  <div class="dr-body" id="imp-body"></div>
+</aside>
+
+<!-- shortcuts -->
+<div class="modal hidden" id="keys">
+  <div class="modal-card">
+    <div class="dr-h"><div class="dr-title">Keyboard</div><button class="icon-btn" data-close="keys"><svg><use href="#i-x"/></svg></button></div>
+    <dl class="keys">
+      <dt><kbd>/</kbd> or <kbd>⌘K</kbd></dt><dd>Search</dd>
+      <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Research, Screener, Portfolio, History</dd>
+      <dt><kbd>⇧1</kbd>–<kbd>⇧6</kbd></dt><dd>Research tabs</dd>
+      <dt><kbd>r</kbd></dt><dd>Refresh the current stock</dd>
+      <dt><kbd>j</kbd></dt><dd>Open the judge's working</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next agent in the drawer</dd>
+      <dt><kbd>esc</kbd></dt><dd>Close</dd>
+    </dl>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/static/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="/static/js/intro.js?v=3"></script>
+<script src="/static/js/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alpha Sentinel · Indian Equity Research Terminal</title>
+<link rel="icon" href="/logo_icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/css/app.css?v=2" />
+<link rel="stylesheet" href="/static/css/intro.css?v=2" />
+</head>
+<body>
+<div id="loadbar"></div>
+
+<!-- ================= CINEMATIC INTRO ================= -->
+<div id="intro" class="hidden" aria-label="Intro animation">
+  <div id="intro-stage"></div>
+  <div class="intro-caption" id="intro-caption"></div>
+  <div class="intro-boot hidden" id="intro-boot">
+    <div class="boot-inner">
+      <div class="boot-logo" id="boot-logo">ALPHA <b>SENTINEL</b></div>
+      <div class="boot-lines" id="boot-lines"></div>
+      <div class="boot-bar"><i id="boot-bar"></i></div>
+    </div>
+  </div>
+  <div class="intro-vignette"></div>
+  <div class="intro-grain"></div>
+  <button class="intro-skip" id="intro-skip">Skip intro <span>esc</span></button>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <header class="topbar">
+    <div class="brand" data-view="overview" title="Alpha Sentinel">
+      <div class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 4 5-8 4 5" stroke="#f5a524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="7" r="2" fill="#ffc35c"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">ALPHA <b>SENTINEL</b></div>
+        <div class="brand-sub">NSE · BSE RESEARCH TERMINAL</div>
+      </div>
+    </div>
+    <div class="search">
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="Search any NSE / BSE stock — RELIANCE, HDFC Bank, Tata Motors…" autocomplete="off" spellcheck="false" />
+      <kbd>/ or ⌘K</kbd>
+      <div class="ac" id="ac"></div>
+    </div>
+    <div class="top-right">
+      <span class="pill closed" id="mkt-pill"><span class="dot"></span><span id="mkt-state">MARKET</span></span>
+      <span id="clock" class="muted">--:--:-- IST</span>
+      <button class="btn ghost" id="replay-intro" title="Replay the intro">▶ Intro</button>
+    </div>
+  </header>
+
+  <div class="strip"><div class="strip-track" id="strip"></div></div>
+
+  <div class="body">
+    <nav class="nav" id="nav">
+      <div class="nav-h">RESEARCH</div>
+      <button class="nav-b active" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span>Overview</span><span class="k">1</span></button>
+      <button class="nav-b" data-view="financials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Financials</span><span class="k">2</span></button>
+      <button class="nav-b" data-view="peers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg><span>Valuation &amp; Peers</span><span class="k">3</span></button>
+      <button class="nav-b" data-view="technicals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/></svg><span>Technicals</span><span class="k">4</span></button>
+      <button class="nav-b" data-view="governance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Governance &amp; ESG</span><span class="k">5</span></button>
+      <button class="nav-b" data-view="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10M7 16h7"/></svg><span>News</span><span class="k">6</span></button>
+      <div class="nav-h">MARKETS</div>
+      <button class="nav-b" data-view="screener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span>Screener</span><span class="k">7</span></button>
+      <button class="nav-b" data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg><span>Portfolio</span><span class="k">8</span></button>
+      <button class="nav-b" data-view="audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Verdict history</span><span class="k">9</span></button>
+      <div class="nav-foot">
+        <div>/ search · 1–9 views</div>
+        <div>esc close · r refresh</div>
+      </div>
+    </nav>
+
+    <main class="main">
+      <section class="sec-head" id="sec-head">
+        <div>
+          <div class="sec-title">
+            <span class="sec-sym" id="h-sym">—</span>
+            <button class="star" id="h-star" title="Add to watchlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+            <span class="sec-name" id="h-name">Loading…</span>
+            <span class="tag" id="h-exch">NSE</span>
+            <span class="tag" id="h-sector">—</span>
+            <span class="tag amber" id="h-cap">—</span>
+          </div>
+        </div>
+        <div class="sec-price">
+          <span class="price-big" id="h-price">—</span><span class="price-chg" id="h-chg"></span>
+          <div class="live-note" id="h-live"><span class="dot"></span><span id="h-live-t">waiting for quote</span></div>
+        </div>
+        <div class="stats" id="h-stats"></div>
+      </section>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-view="overview">Overview</button>
+        <button class="tab" data-view="financials">Financials</button>
+        <button class="tab" data-view="peers">Valuation &amp; Peers</button>
+        <button class="tab" data-view="technicals">Technicals</button>
+        <button class="tab" data-view="governance">Governance &amp; ESG</button>
+        <button class="tab" data-view="news">News</button>
+        <button class="tab" data-view="screener">Screener</button>
+        <button class="tab" data-view="portfolio">Portfolio</button>
+        <button class="tab" data-view="audit">Verdict history</button>
+      </div>
+
+      <div class="views" id="views">
+        <!-- OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="card">
+            <div class="card-h">
+              <span class="card-t">Price</span><span class="card-sub" id="chart-sub">Daily candles · SMA 20 / 50 · volume</span>
+              <div class="right"><div class="seg" id="tf-seg">
+                <button data-tf="1d">1D</button><button data-tf="5d">5D</button><button data-tf="1m">1M</button><button data-tf="3m">3M</button><button data-tf="6m">6M</button><button data-tf="1y" class="on">1Y</button><button data-tf="2y">2Y</button><button data-tf="5y">5Y</button><button data-tf="max">MAX</button>
+              </div></div>
+            </div>
+            <div class="chart-wrap"><div class="legend" id="legend"></div><div class="chart" id="chart"></div><div class="chart-veil" id="chart-veil"><div class="spinner"></div></div></div>
+            <div class="rsi-wrap"><div class="legend" id="rsi-legend"><span>RSI 14</span></div><div class="chart" id="rsi-chart" style="position:absolute;inset:0"></div></div>
+          </div>
+
+          <div class="card mt">
+            <div class="card-h"><span class="card-t">Evidence graph</span><span class="card-sub">data → agents → judge, live values</span><div class="right"><span class="chip" id="eg-badge">—</span></div></div>
+            <div class="card-b" id="evidence"></div>
+          </div>
+
+          <div class="grid g4 mt" id="ov-tiles"></div>
+
+          <div class="card mt">
+            <div class="card-h"><span class="card-t">Business profile</span><div class="right src" id="prof-src"></div></div>
+            <div class="card-b"><p class="prose" id="prof-text"></p><div class="stats" id="prof-meta" style="margin-top:12px"></div></div>
+          </div>
+        </section>
+
+        <!-- FINANCIALS -->
+        <section class="view" id="view-financials">
+          <div class="grid g4" id="ratio-tiles"></div>
+          <div class="card mt">
+            <div class="card-h">
+              <span class="card-t">Statements</span><span class="card-sub" id="fin-sub"></span>
+              <div class="right">
+                <div class="seg" id="fin-kind"><button data-k="income" class="on">Income</button><button data-k="balance">Balance sheet</button><button data-k="cashflow">Cash flow</button></div>
+                <div class="seg" id="fin-freq"><button data-f="annual" class="on">Annual</button><button data-f="quarterly">Quarterly</button></div>
+              </div>
+            </div>
+            <div class="card-b" id="fin-chart"></div>
+            <div class="tbl-scroll" id="fin-table"></div>
+            <div class="card-b" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <span class="src" id="fin-src">Source: Yahoo Finance (company filings). ₹ Cr = crore rupees.</span>
+              <button class="btn sm" id="fin-all">Show all line items</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PEERS -->
+        <section class="view" id="view-peers">
+          <div class="card">
+            <div class="card-h"><span class="card-t">Relative valuation</span><span class="card-sub">company vs live peer median</span><div class="right src" id="peer-n"></div></div>
+            <div class="tbl-scroll" id="val-table"></div>
+          </div>
+          <div class="grid g2 mt">
+            <div class="card">
+              <div class="card-h"><span class="card-t">Value vs quality</span><span class="card-sub">P/E (x) against ROE (%)</span></div>
+              <div class="card-b" id="peer-scatter"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="card-t">Compare</span><span class="card-sub">add any NSE symbols</span></div>
+              <div class="card-b">
+                <div class="form-row"><input class="field" id="peer-add" placeholder="e.g. TCS, WIPRO" style="flex:1" /><button class="btn primary" id="peer-add-btn">Add peers</button></div>
+                <p class="note" style="margin-top:10px">Peers are chosen automatically from the same sector, ranked by matching Yahoo industry and then by closest market cap. Medians ignore loss-making (negative) multiples.</p>
+                <div id="peer-chips" class="links" style="margin-top:10px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card mt">
+            <div class="card-h"><span class="card-t">Peer table</span><span class="card-sub">click a column to sort · click a row to open</span></div>
+            <div class="tbl-scroll" id="peer-table"></div>
+          </div>
+        </section>
+
+        <!-- TECHNICALS -->
+        <section class="view" id="view-technicals">
+          <div class="grid g4" id="tech-tiles"></div>
+          <div class="grid g2 mt">
+            <div class="card"><div class="card-h"><span class="card-t">Returns</span><span class="card-sub">price change over each window</span></div><div class="card-b" id="tech-returns"></div></div>
+            <div class="card"><div class="card-h"><span class="card-t">Moving averages</span></div><div class="card-b" id="tech-ma"></div></div>
+          </div>
+          <div class="card mt"><div class="card-h"><span class="card-t">Signal table</span><span class="card-sub">daily bars · RVOL uses completed sessions only</span></div><div class="tbl-scroll" id="tech-table"></div></div>
+        </section>
+
+        <!-- GOVERNANCE -->
+        <section class="view" id="view-governance">
+          <div class="grid g4" id="gov-tiles"></div>
+          <div class="grid g2 mt">
+            <div class="card"><div class="card-h"><span class="card-t">Promoter holding</span><span class="card-sub">NSE shareholding pattern, by quarter</span></div><div class="card-b" id="gov-shp"></div></div>
+            <div class="card"><div class="card-h"><span class="card-t">ESG risk</span><span class="card-sub" id="esg-sub"></span></div><div class="card-b" id="gov-esg"></div></div>
+          </div>
+          <div class="card mt"><div class="card-h"><span class="card-t">BRSR profile &amp; management</span><span class="card-sub" id="brsr-sub"></span></div><div class="card-b" id="gov-brsr"></div></div>
+          <div class="card mt"><div class="card-h"><span class="card-t">Official filings</span><span class="card-sub">open the primary source on nseindia.com</span></div><div class="card-b"><div class="links" id="gov-links"></div></div></div>
+        </section>
+
+        <!-- NEWS -->
+        <section class="view" id="view-news">
+          <div class="card"><div class="card-h"><span class="card-t">Headlines</span><span class="card-sub" id="news-sub"></span><div class="right" id="news-tone"></div></div><div class="card-b" id="news-list"></div></div>
+        </section>
+
+        <!-- SCREENER -->
+        <section class="view" id="view-screener">
+          <div class="card">
+            <div class="card-h"><span class="card-t">Watchlist</span><span class="card-sub" id="scr-sub"></span>
+              <div class="right"><input class="field" id="wl-add" placeholder="Add symbol" style="width:130px"/><button class="btn sm primary" id="wl-add-btn">Add</button><button class="btn sm" id="scr-refresh">Refresh</button></div></div>
+            <div class="tbl-scroll" id="scr-watch"></div>
+          </div>
+          <div class="card mt"><div class="card-h"><span class="card-t">Discovery</span><span class="card-sub">biggest movers in the tracked pool</span></div><div class="tbl-scroll" id="scr-disc"></div></div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="view" id="view-portfolio">
+          <div class="grid g4" id="pf-tiles"></div>
+          <div class="grid g2 mt" style="grid-template-columns: minmax(0,1.6fr) minmax(0,1fr)">
+            <div class="card">
+              <div class="card-h"><span class="card-t">Holdings</span><div class="right src">prices from the screener cache (≤ 5 min old)</div></div>
+              <div class="card-b"><div class="form-row">
+                <input class="field" id="pf-sym" placeholder="Symbol" style="width:120px"/>
+                <input class="field" id="pf-qty" placeholder="Shares" type="number" min="0" step="any" style="width:100px"/>
+                <input class="field" id="pf-cost" placeholder="Avg cost ₹" type="number" min="0" step="any" style="width:120px"/>
+                <button class="btn primary" id="pf-add">Add / update</button>
+              </div></div>
+              <div class="tbl-scroll" id="pf-table"></div>
+            </div>
+            <div class="card"><div class="card-h"><span class="card-t">Allocation</span></div><div class="card-b" id="pf-donut"></div></div>
+          </div>
+        </section>
+
+        <!-- AUDIT -->
+        <section class="view" id="view-audit">
+          <div class="grid g4" id="au-tiles"></div>
+          <div class="card mt">
+            <div class="card-h"><span class="card-t">Every verdict the engine has issued</span><div class="right"><input class="field" id="au-filter" placeholder="Filter symbol" style="width:140px"/></div></div>
+            <div class="tbl-scroll" id="au-table"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="research" id="research">
+        <div class="research-card">
+          <div class="src">RESEARCHING</div>
+          <div class="research-sym" id="rs-sym">—</div>
+          <div class="steps" id="rs-steps"></div>
+          <div class="research-bar"><i id="rs-bar"></i></div>
+          <div class="research-t"><span id="rs-msg">Connecting…</span><span id="rs-time">0.0s</span></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="side-h"><span class="t">SENTINEL VERDICT</span><span class="chip" id="engine-chip">RULES ENGINE</span></div>
+      <div class="verdict-card" id="vcard">
+        <div class="v-row">
+          <div>
+            <div class="v-word" id="v-word">—</div>
+            <div class="v-meta" id="v-meta">awaiting analysis</div>
+          </div>
+          <div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="27" stroke="#1a2130" stroke-width="5" fill="none"/><circle id="ring-arc" cx="32" cy="32" r="27" stroke="var(--amber)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition:stroke-dashoffset 1s var(--ease)"/></svg><div class="rv"><div><span id="ring-v">–</span><small>CONF</small></div></div></div>
+        </div>
+        <div class="tug">
+          <div class="tug-row"><span class="pos" id="tug-bull">BULL –</span><span class="muted" id="tug-net">net –</span><span class="neg" id="tug-bear">– BEAR</span></div>
+          <div class="tug-bar"><div class="tug-bull" id="tug-bull-bar" style="width:50%"></div><div class="tug-bear" id="tug-bear-bar" style="width:50%"></div></div>
+        </div>
+        <div class="gate" id="gate"><div class="gi">?</div><div><b>GOVERNANCE GATE</b><span id="gate-t">—</span></div></div>
+        <div class="rationale" id="v-rat"></div>
+        <div class="catalyst" id="v-cat">—</div>
+        <div class="cov"><span>DATA</span><div class="cov-bar"><i id="cov-bar"></i></div><span id="cov-t">–</span></div>
+      </div>
+      <div class="narr hidden" id="narr"><h4>AI ANALYST NOTE</h4><div id="narr-t"></div></div>
+      <div class="side-h" style="border-top:1px solid var(--line)"><span class="t">AGENT DEBATE</span><span class="src">click an agent for its working</span></div>
+      <div class="agents" id="agents" style="padding-top:12px"></div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span>DATA <b id="sb-src">Yahoo Finance</b></span><span class="sep">|</span>
+    <span>ENGINE <b id="sb-engine">rules</b></span><span class="sep">|</span>
+    <span>LAST CALL <b id="sb-lat">–</b></span><span class="sep">|</span>
+    <span>UPDATED <b id="sb-upd">–</b></span>
+    <div class="right"><span id="sb-cache"></span><span>Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span><span>Not investment advice</span></div>
+  </footer>
+</div>
+<div id="toasts"></div>
+
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/static/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="/static/js/intro.js?v=2"></script>
+<script src="/static/js/app.js?v=2"></script>
+</body>
+</html>

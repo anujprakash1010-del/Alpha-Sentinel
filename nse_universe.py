@@ -1,6 +1,6 @@
 """Alpha Sentinel — Complete NSE / BSE Equity Universe.
 
-Curated list of 500+ actively traded Indian equities covering:
+Curated list of ~280 actively traded Indian equities (unique symbols) covering:
   - NIFTY 50
   - NIFTY Next 50
   - NIFTY Midcap 150 (selected)
@@ -69,11 +69,13 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "SHRIRAMFIN", "name": "Shriram Finance Ltd", "sector": "Financials", "cap": "Large"},
     {"symbol": "BAJAJ-AUTO", "name": "Bajaj Auto Ltd", "sector": "Automobile", "cap": "Large"},
     {"symbol": "BEL", "name": "Bharat Electronics Ltd", "sector": "Defence", "cap": "Large"},
+    {"symbol": "TMPV", "name": "Tata Motors Passenger Vehicles Ltd", "sector": "Automobile", "cap": "Large"},
+    {"symbol": "TMCV", "name": "Tata Motors Ltd (Commercial Vehicles)", "sector": "Automobile", "cap": "Large"},
 
     # =========================================================================
     # NIFTY Next 50  (Large / Upper-Mid Cap)
     # =========================================================================
-    {"symbol": "ZOMATO", "name": "Zomato Ltd", "sector": "Consumer Services", "cap": "Large"},
+    {"symbol": "ZOMATO", "name": "Eternal Ltd (Zomato)", "sector": "Consumer Services", "cap": "Large"},
     {"symbol": "ADANIGREEN", "name": "Adani Green Energy Ltd", "sector": "Power", "cap": "Large"},
     {"symbol": "ADANIPOWER", "name": "Adani Power Ltd", "sector": "Power", "cap": "Large"},
     {"symbol": "ATGL", "name": "Adani Total Gas Ltd", "sector": "Energy", "cap": "Large"},
@@ -149,7 +151,7 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "GAIL", "name": "GAIL India Ltd", "sector": "Energy", "cap": "Mid"},
     {"symbol": "GLAND", "name": "Gland Pharma Ltd", "sector": "Healthcare", "cap": "Mid"},
     {"symbol": "GLENMARK", "name": "Glenmark Pharmaceuticals Ltd", "sector": "Healthcare", "cap": "Mid"},
-    {"symbol": "GMRINFRA", "name": "GMR Airports Infrastructure Ltd", "sector": "Infrastructure", "cap": "Mid"},
+    {"symbol": "GMRAIRPORT", "name": "GMR Airports Ltd", "sector": "Infrastructure", "cap": "Mid"},
     {"symbol": "GODREJPROP", "name": "Godrej Properties Ltd", "sector": "Real Estate", "cap": "Mid"},
     {"symbol": "HINDPETRO", "name": "Hindustan Petroleum Corporation Ltd", "sector": "Energy", "cap": "Mid"},
     {"symbol": "IDFCFIRSTB", "name": "IDFC First Bank Ltd", "sector": "Financials", "cap": "Mid"},
@@ -186,7 +188,6 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "TATACHEM", "name": "Tata Chemicals Ltd", "sector": "Chemicals", "cap": "Mid"},
     {"symbol": "TATACOMM", "name": "Tata Communications Ltd", "sector": "Telecom", "cap": "Mid"},
     {"symbol": "TATAELXSI", "name": "Tata Elxsi Ltd", "sector": "Technology", "cap": "Mid"},
-    {"symbol": "TATAMTRDVR", "name": "Tata Motors DVR", "sector": "Automobile", "cap": "Mid"},
     {"symbol": "TORNTPOWER", "name": "Torrent Power Ltd", "sector": "Power", "cap": "Mid"},
     {"symbol": "TTML", "name": "Tata Teleservices Maharashtra Ltd", "sector": "Telecom", "cap": "Mid"},
     {"symbol": "UBL", "name": "United Breweries Ltd", "sector": "FMCG", "cap": "Mid"},
@@ -208,7 +209,7 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "BSOFT", "name": "Birlasoft Ltd", "sector": "Technology", "cap": "Small"},
     {"symbol": "CAMPUS", "name": "Campus Activewear Ltd", "sector": "Consumer Durables", "cap": "Small"},
     {"symbol": "CDSL", "name": "Central Depository Services India Ltd", "sector": "Financials", "cap": "Small"},
-    {"symbol": "CENTURYTEX", "name": "Century Textiles & Industries Ltd", "sector": "Textiles", "cap": "Small"},
+    {"symbol": "ABREL", "name": "Aditya Birla Real Estate Ltd", "sector": "Real Estate", "cap": "Small"},
     {"symbol": "CESC", "name": "CESC Ltd", "sector": "Power", "cap": "Small"},
     {"symbol": "CGPOWER", "name": "CG Power and Industrial Solutions Ltd", "sector": "Industrials", "cap": "Small"},
     {"symbol": "CLEAN", "name": "Clean Science & Technology Ltd", "sector": "Chemicals", "cap": "Small"},
@@ -230,11 +231,9 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "HFCL", "name": "HFCL Ltd", "sector": "Telecom", "cap": "Small"},
     {"symbol": "HOMEFIRST", "name": "Home First Finance Company India Ltd", "sector": "Financials", "cap": "Small"},
     {"symbol": "HUDCO", "name": "Housing & Urban Development Corporation Ltd", "sector": "Financials", "cap": "Small"},
-    {"symbol": "IDFC", "name": "IDFC Ltd", "sector": "Financials", "cap": "Small"},
     {"symbol": "IIFL", "name": "IIFL Finance Ltd", "sector": "Financials", "cap": "Small"},
     {"symbol": "INDIANB", "name": "Indian Bank", "sector": "Financials", "cap": "Small"},
     {"symbol": "INTELLECT", "name": "Intellect Design Arena Ltd", "sector": "Technology", "cap": "Small"},
-    {"symbol": "IPCALAB", "name": "Ipca Laboratories Ltd", "sector": "Healthcare", "cap": "Small"},
     {"symbol": "IRB", "name": "IRB Infrastructure Developers Ltd", "sector": "Infrastructure", "cap": "Small"},
     {"symbol": "JKCEMENT", "name": "JK Cement Ltd", "sector": "Cement", "cap": "Small"},
     {"symbol": "JSWENERGY", "name": "JSW Energy Ltd", "sector": "Power", "cap": "Small"},
@@ -255,7 +254,6 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     {"symbol": "MMTC", "name": "MMTC Ltd", "sector": "Trading", "cap": "Small"},
     {"symbol": "MOTILALOFS", "name": "Motilal Oswal Financial Services Ltd", "sector": "Financials", "cap": "Small"},
     {"symbol": "MRPL", "name": "Mangalore Refinery and Petrochemicals Ltd", "sector": "Energy", "cap": "Small"},
-    {"symbol": "MUTHOOTFIN", "name": "Muthoot Finance Ltd", "sector": "Financials", "cap": "Small"},
     {"symbol": "NATCOPHARM", "name": "Natco Pharma Ltd", "sector": "Healthcare", "cap": "Small"},
     {"symbol": "NIACL", "name": "New India Assurance Company Ltd", "sector": "Insurance", "cap": "Small"},
     {"symbol": "NHPC", "name": "NHPC Ltd", "sector": "Power", "cap": "Small"},
@@ -292,7 +290,6 @@ NSE_UNIVERSE: List[Dict[str, str]] = [
     # =========================================================================
     # Trending / Recent IPO / Thematic
     # =========================================================================
-    {"symbol": "JIOFINANCE", "name": "Jio Financial Services Ltd", "sector": "Financials", "cap": "Large"},
     {"symbol": "MANKIND", "name": "Mankind Pharma Ltd", "sector": "Healthcare", "cap": "Large"},
     {"symbol": "CELLO", "name": "Cello World Ltd", "sector": "Consumer Durables", "cap": "Small"},
     {"symbol": "GPIL", "name": "Godawari Power and Ispat Ltd", "sector": "Metals", "cap": "Small"},
@@ -341,9 +338,22 @@ DISCOVERY_POOL: List[str] = [
 _SYMBOL_INDEX = {s["symbol"]: s for s in NSE_UNIVERSE}
 
 
+_ALIASES = {"TATAMOTORS": "TMPV", "GMRINFRA": "GMRAIRPORT", "CENTURYTEX": "ABREL",
+            "JIOFINANCE": "JIOFIN", "ETERNAL": "ZOMATO"}
+
+
 def lookup_stock(symbol: str) -> Dict[str, str] | None:
-    """Return stock info from local universe or None."""
-    return _SYMBOL_INDEX.get(symbol.upper().strip())
+    """Return stock info from local universe or None (old symbols map to new)."""
+    s = symbol.upper().strip()
+    return _SYMBOL_INDEX.get(_ALIASES.get(s, s))
+
+
+def same_sector(symbol: str) -> List[Dict[str, str]]:
+    """All universe stocks sharing this stock's sector (excluding itself)."""
+    me = lookup_stock(symbol)
+    if not me:
+        return []
+    return [s for s in NSE_UNIVERSE if s["sector"] == me["sector"] and s["symbol"] != me["symbol"]]
 
 
 def search_local(query: str, max_results: int = 10) -> List[Dict[str, str]]:
@@ -353,9 +363,10 @@ def search_local(query: str, max_results: int = 10) -> List[Dict[str, str]]:
         return NSE_UNIVERSE[:max_results]
 
     # Exact symbol match first
-    exact = _SYMBOL_INDEX.get(q)
+    exact = lookup_stock(q)
     if exact:
-        return [exact]
+        rest = [s for s in NSE_UNIVERSE if s is not exact and (s["symbol"].startswith(q) or q in s["name"].upper())]
+        return [exact] + rest[: max_results - 1]
 
     matches = []
     for s in NSE_UNIVERSE:

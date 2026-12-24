@@ -1,0 +1,58 @@
+/* ================= CINEMATIC INTRO ================= */
+#intro {
+  position: fixed; inset: 0; z-index: 10000; background: #02040a; overflow: hidden;
+  cursor: pointer;
+}
+#intro.out { pointer-events: none; }
+#intro-stage, #intro-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .75) 100%); }
+.intro-grain {
+  position: absolute; inset: -50%; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.9'/></svg>");
+  animation: grain .6s steps(4) infinite;
+}
+@keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-4%, 3%); } 50% { transform: translate(3%, -5%); } 75% { transform: translate(-2%, 4%); } 100% { transform: translate(0, 0); } }
+
+.intro-caption {
+  position: absolute; left: 6vw; bottom: 9vh; z-index: 5; pointer-events: none;
+  font-family: "JetBrains Mono", monospace; color: #e6ebf2; max-width: 70vw;
+}
+.intro-caption .cap { position: absolute; left: 0; bottom: 0; width: 70vw; }
+.intro-caption .k { font-size: 11px; letter-spacing: .42em; color: #f5a524; text-transform: uppercase; opacity: 0; }
+.intro-caption .l { font: 500 clamp(20px, 2.6vw, 38px)/1.2 "Space Grotesk", "Inter", sans-serif; margin-top: 12px; letter-spacing: -.01em; opacity: 0; text-shadow: 0 4px 30px rgba(0, 0, 0, .7); }
+.intro-caption .l em { font-style: normal; color: #ffc35c; }
+
+.intro-skip {
+  position: absolute; right: 26px; bottom: 24px; z-index: 20; display: flex; align-items: center; gap: 8px;
+  font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(230, 235, 242, .55); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(6, 8, 12, .5); backdrop-filter: blur(6px); transition: all .2s; cursor: pointer;
+}
+.intro-skip:hover { color: #ffc35c; border-color: rgba(245, 165, 36, .5); }
+.intro-skip span { font-size: 9px; padding: 2px 5px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .18); }
+
+.intro-boot {
+  position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: #04070b;
+  font-family: "JetBrains Mono", monospace; overflow: hidden;
+}
+.intro-boot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+}
+.intro-boot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(245, 165, 36, .08), transparent 60%);
+}
+.boot-inner { width: min(640px, 86vw); position: relative; z-index: 2; }
+.boot-logo { font: 700 clamp(26px, 3.6vw, 48px)/1 "Space Grotesk", "Inter", sans-serif; letter-spacing: .24em; white-space: nowrap; color: #e6ebf2; opacity: 0; }
+.boot-logo b { color: #f5a524; font-weight: 700; text-shadow: 0 0 30px rgba(245, 165, 36, .55); }
+.boot-lines { margin-top: 28px; min-height: 160px; font-size: 13px; line-height: 1.9; color: #8b97ab; }
+.boot-lines div { white-space: pre; }
+.boot-lines .ok { color: #4ade80; }
+.boot-lines .hl { color: #ffc35c; }
+.boot-lines .cur::after { content: "▍"; color: #f5a524; animation: blink .8s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+.boot-bar { height: 2px; margin-top: 22px; background: rgba(255, 255, 255, .07); border-radius: 2px; overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f5a524, #ffc35c, #38bdf8); box-shadow: 0 0 14px rgba(245, 165, 36, .6); }
+
+.intro-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 48%, rgba(255, 214, 150, .95), rgba(255, 170, 60, .35) 30%, transparent 70%); opacity: 0; }

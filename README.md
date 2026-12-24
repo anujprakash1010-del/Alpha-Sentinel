@@ -1,83 +1,92 @@
-# Alpha Sentinel — Multi-Agent Indian Equity & SEBI BRSR Intelligence Platform
+# Alpha Sentinel — Indian Equity Research Terminal (v2)
 
-**Alpha Sentinel** is a local, institutional-style quant & fundamental research workstation for Indian equities (**NSE / BSE**). It combines real-time market data, multi-period financials, technical indicators, **SEBI BRSR ESG & Qualitative Management intelligence**, and an **8-agent debate engine** (deterministic quant + optional Google Gemini 1.5 Flash) with **Governance Risk Gating** and **anti-hallucination numerical grounding**.
+A local research workstation for NSE / BSE stocks. Type any listed company and get, on one screen:
+live price and chart, full **income statement, balance sheet and cash flow** (annual and quarterly),
+ratios, **live peer comparison**, news, analyst consensus, **NSE promoter holding and pledge data**,
+ESG risk, and a transparent **BUY / WATCH / AVOID** verdict from an 8-agent rules engine with a
+governance gate. Opens with a cinematic intro.
 
----
+Runs entirely on your machine. No paid APIs. No API key required.
 
-## Documentation Index
+## Run it
 
-| Guide | Purpose |
-|---|---|
-| **[Founder Brief (`docs/FOUNDER_BRIEF.md`)](docs/FOUNDER_BRIEF.md)** | Executive overview to pitch/explain the problem, solution, findings, and 2-minute demo to a founder. |
-| **[System Documentation (`docs/PROJECT_DOCUMENTATION.md`)](docs/PROJECT_DOCUMENTATION.md)** | Deep dive into how the whole system works: architecture diagrams, scoring formulas, gating logic, UI, and worked example. |
-| **[API Reference (`docs/APIS.md`)](docs/APIS.md)** | Full specification of all Flask REST endpoints, payloads, WS01 blueprints, and external Yahoo Finance / Gemini APIs. |
-| **[Data Sources & Storage (`docs/DATA_SOURCES.md`)](docs/DATA_SOURCES.md)** | Where every metric comes from (`yfinance`, 277-stock NSE index, BRSR registry, SQLite caches/audits, and fallbacks). |
-| **[Workstation Roadmap (`docs/WORKSTATION_ROADMAP.md`)](docs/WORKSTATION_ROADMAP.md)** | 14-workstation modular roadmap (`WS01`–`WS14`). |
-| **[Security Rules (`docs/SECURITY.md`)](docs/SECURITY.md)** | Secret handling, source validation, and LLM numerical authority rules. |
-
----
-
-## Key Capabilities
-
-- **8-Agent Institutional Debate Panel**: **Scout**, **Technician**, **Fundamentalist**, **Newsdesk**, **ESG Guardian**, **Bull**, **Bear**, and **Judge** score every stock across momentum, trend, valuation, news tone, and governance.
-- **Governance Risk Gating**: Compromised governance (Governance Score `< 45`, Promoter Pledge `> 15%`, or ESG Guardian `< 40`) automatically blocks `BUY` verdicts and caps conviction to `WATCH` or `AVOID`.
-- **Zero-Key Deterministic Mode + Optional Gemini 1.5 Flash**: Works offline/without API keys via `scoring.py`; when `GEMINI_API_KEY` is set in `.env`, uses `gemini-1.5-flash` with `verify_grounding()` to flag any unverified figures.
-- **15-Minute Auto-Refreshing Screener (`price_cache.db`)**: Background daemon tracks 20 watchlist + 30 discovery stocks using `yf.download()` and `fast_info`.
-- **277+ NSE/BSE Equity Search**: Instant local autocomplete (`nse_universe.py`) with live `yf.Search()` fallback for any unlisted ticker.
-- **Full Audit Persistence (`alpha_sentinel_audit.db`)**: Every `/api/stock/<symbol>` call logs timestamped prices, verdicts, confidence, Bull/Bear scores, ESG scores, and management scores to SQLite.
-- **Bloomberg-Inspired Terminal UI (`dashboard.html`)**: Custom HTML5 Canvas OHLC + SMA20/50 + RSI14 charts, SVG Evidence Graph, BRSR ESG & Management dossier, Financials Matrix, Peer Valuation, Screener, Watchlist, and Portfolio Tracker.
-
----
-
-## Quickstart
-
-### 1. Install Dependencies
 ```bash
-pip install -r requirements.txt
-```
-*(Requires Python 3.11+ with `flask`, `requests`, `yfinance`, `google-generativeai`, and `pandas` via `yfinance`.)*
-
-### 2. Configure Environment (Optional)
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-Add `GEMINI_API_KEY` to enable Gemini LLM debate (optional; without it, Alpha Sentinel runs in 100% deterministic mode):
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-PORT=5050
-```
-
-### 3. Run the Workstation
-```bash
+cd ~/Downloads/stock_intelligence_platform
+python3 -m pip install -U -r requirements.txt   # once; keeps yfinance current
 python3 app.py
 ```
-Open **[http://127.0.0.1:5050](http://127.0.0.1:5050)** in your browser.
 
-### 4. Run Tests
+Open **http://127.0.0.1:5050**. The first stock takes 2–5 s (live fetch); repeat views are instant (cached).
+
+Optional AI note: put `GEMINI_API_KEY=...` in `.env`. Gemini then writes a short explanation of the
+verdict; it never changes the verdict, and every number it writes is checked against the data.
+
+## Where the data comes from
+
+| Data | Source | Refresh |
+|---|---|---|
+| Live price, day range, volume | Yahoo Finance (`yfinance` fast quote) | every 10 s in the UI (8 s server cache) |
+| Chart candles (1D … MAX) | Yahoo Finance history | 60 s intraday / 15 min daily |
+| Income, balance sheet, cash flow — annual & quarterly | Yahoo Finance fundamentals (company filings) | 6 h cache |
+| Valuation multiples, ROE, margins | Yahoo Finance | 10 min |
+| Peer comparison | Live Yahoo data for same-sector peers (median) | 6 h |
+| Analyst targets and rating counts | Yahoo Finance (`analyst_price_targets`, `recommendations_summary`) | 1 h |
+| News | Yahoo Finance news feed | 10 min |
+| Promoter holding, promoter pledge | NSE India public JSON (`corporate-share-holdings-master`, `corporate-pledgedata`) | 6 h |
+| ESG risk | Sustainalytics via Yahoo Finance (where published) | 6 h |
+| BRSR profile / management notes | Hand-curated for 6 large caps (clearly labelled) | static |
+| Screener (watchlist + 30 movers) | One batched Yahoo download | 2 min (market open) / 5 min |
+
+If a source has no value, the app shows "—" and lists it under data gaps. **Nothing is invented.**
+The scoring engine skips any rule whose input is missing and lowers confidence when coverage is low.
+
+## How the verdict is made
+
+1. Seven agents score the evidence: Scout (momentum/volume), Technician (trend, RSI, 200-DMA),
+   Fundamentalist (ROE, ROCE, growth, leverage, cash conversion, P/E vs peers, analyst upside),
+   Newsdesk (headline tone), ESG Guardian (ESG risk, pledge, promoter trend, management), Bull, Bear.
+2. Every agent shows its working: click an agent in the right panel to see each rule and its points.
+3. Judge: `net = Bull − Bear`.
+   **BUY** if net ≥ 25 and the stock shows leadership (top 40 % of 52-week range or RVOL ≥ 2)
+   and the governance gate passes. **AVOID** if net ≤ −15. Otherwise **WATCH**.
+4. Governance gate (blocks BUY): promoter pledge > 15 %, promoter holding down > 5 pts in a year,
+   curated governance pillar < 45, or ESG Guardian < 40. If no governance data exists, the gate
+   reports **unverified** and a BUY loses one confidence point.
+5. Every full analysis is logged to `alpha_sentinel_audit.db` (Verdict history tab).
+
+## Files
+
+```
+app.py            Flask server + REST API + audit log
+market_data.py    Yahoo access: 2-level cache (memory + data_cache.db), parallel fetch, symbol renames
+nse_data.py       NSE shareholding / pledge (best effort, fails soft)
+data_sources.py   Evidence bundle: technicals, statements, ratios, peers, news tone
+scoring.py        8 agents, judge, governance gate, grounding check
+llm.py            Optional Gemini narrative (explains, never decides)
+cache.py          Screener refresh, watchlist, portfolio (price_cache.db)
+engines/esg.py    ESG (Yahoo Sustainalytics + curated profiles)
+dashboard.html    App shell; static/js/app.js (UI), static/js/intro.js (cinematic intro)
+static/vendor/    GSAP, TradingView Lightweight Charts (bundled, work offline)
+tests/            pytest suite, runs offline with a yfinance test double
+```
+
+## Tests
+
 ```bash
-pytest
+python3 -m pytest -q
 ```
 
----
+## Keyboard
 
-## Project Structure
+`/` or `⌘K` search · `1`–`9` switch views · `r` refresh the stock · `Esc` close / skip intro
 
-```text
-stock_intelligence_platform/
-├── app.py                  # Flask server, REST routes, SQLite audit persistence (:5050)
-├── data_sources.py         # yfinance market/financial/news ingestion, technicals, valuation, search
-├── cache.py                # 15-min background SQLite price cache (price_cache.db) & watchlist CRUD
-├── scoring.py              # 8-agent deterministic scoring, Governance Gating, verify_grounding()
-├── llm.py                  # Optional Gemini 1.5 Flash debate client + deterministic fallback
-├── nse_universe.py         # 277-stock NSE/BSE local index, default watchlist & discovery pool
-├── dashboard.html          # Single-page terminal frontend (Canvas charts, SVG evidence graph, 8 views)
-├── engines/esg.py          # SEBI BRSR ESG & Qualitative Management engine (7 curated + sector model)
-├── api/, config/, core/    # WS01 Foundation schemas, settings, validators & health/validate blueprints
-├── data/, decision/,       # WS02–WS12 modular workstation stubs for future expansion
-│   documents/, intelligence/,
-│   research/, storage/
-├── demo_data/              # 8 static reference stock JSON snapshots
-├── docs/                   # Comprehensive documentation (Founder Brief, Architecture, APIs, Data Sources)
-└── tests/                  # Pytest unit & integration tests (test_foundation.py, test_pipeline.py)
-```
+Not investment advice. Yahoo Finance and NSE data are unofficial feeds and can be delayed or incomplete.
+
+
+## Portfolio import (v3)
+Portfolio → Import or sync:
+- Upload the holdings file from Zerodha Console / Kite or Groww (XLSX or CSV).
+- Or connect Zerodha with a free Kite Connect *Personal* app: add `KITE_API_KEY` and `KITE_API_SECRET` to `.env`,
+  set the redirect URL to `http://127.0.0.1:5050/api/broker/kite/callback`, restart, then "Log in with Kite".
+- Or paste a Groww Trade API access token (needs Groww's API plan; tokens expire at 6 AM).
+Everything stays in the local `price_cache.db`.

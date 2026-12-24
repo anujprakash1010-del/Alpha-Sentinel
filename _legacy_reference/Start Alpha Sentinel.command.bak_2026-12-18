@@ -1,0 +1,20 @@
+#!/bin/bash
+# Double-click to start Alpha Sentinel locally on http://127.0.0.1:5050
+cd "$(dirname "$0")"
+HERE="$(pwd -P)"
+PY=python3
+echo "Updating dependencies (yfinance, flask, pandas, openpyxl)..."
+$PY -m pip install -q -U -r requirements.txt 2>&1 | grep -v -i "warning" | tail -3
+echo "yfinance version: $($PY -c 'import yfinance; print(yfinance.__version__)')"
+
+# If an older server still holds 5050, leave it running and use the next free port.
+# The Alpha Sentinel page shows a clear message if it is talking to an old server.
+PORT=5050
+while lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; do
+  echo "Port $PORT is used by another program - trying $((PORT+1))"
+  PORT=$((PORT+1))
+done
+export PORT
+echo "Starting Alpha Sentinel on http://127.0.0.1:$PORT"
+( sleep 4; open "http://127.0.0.1:$PORT" ) &
+$PY app.py
